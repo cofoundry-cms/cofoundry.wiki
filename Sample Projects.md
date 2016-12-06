@@ -1,6 +1,4 @@
-﻿# Sample Projects
-
-We intend to add a handful of sample projects to show the different ways in which you can use Cofoundry, but for now we have just one:
+﻿We intend to add a handful of sample projects to show the different ways in which you can use Cofoundry, but for now we have just one:
 
 ## [Cofoundry.Samples.SimpleSite](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
 

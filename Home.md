@@ -1,16 +1,18 @@
 ﻿
-# Getting Started
+## Getting Started
 
 - [Overview](Overview)
 - [Sample Projects](Sample-Projects)
 - [Installing](Installing)
 - [Status and Roadmap](Status-and-Roadmap)
 
-# Basic Features
+## Basic Features
 
 - Startup
-- Routing
-- Pages
+- [Routing](Routing)
+- [Pages](Pages)
+- Page Module Types
+- Cofoundry View Helper
 - Custom Entities
 - Media
 - Data Access
@@ -18,7 +20,7 @@
 - Background Tasks
 - Custom Error Pages
 
-# Advanced
+## Advanced
 
 - Terminology
 - Dependency Injection
@@ -31,15 +33,16 @@
 - Caching
 - Creating an Admin Module
 - Creating a Plugin
+- Rewrite Rules
+- Included Page Module Types
 
+## Plugins
 
-# Plugins
-
-- Azure
-- ErrorLogging
-- ImageResizing.ImageResizer
-- QueuedMail
-- SiteMap
-- BackgroundTasks.Hangfire
+- [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
+- [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
+- [ImageResizing.ImageResizer](https://github.com/cofoundry-cms/Cofoundry.Plugins.ImageResizing.ImageResizer)
+- [QueuedMail](https://github.com/cofoundry-cms/Cofoundry.Plugins.QueuedMail)
+- [SiteMap](https://github.com/cofoundry-cms/Cofoundry.Plugins.SiteMap)
+- [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
 
 

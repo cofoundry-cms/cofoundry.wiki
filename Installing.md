@@ -1,6 +1,4 @@
-﻿# Installing Cofoundry
-
-## Requirements
+﻿## Requirements
 
 - .Net 4.6.1 or later
 - SqlServer (Express) 2012 or later, or Azure SqlServer
