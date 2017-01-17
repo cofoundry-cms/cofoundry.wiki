@@ -57,11 +57,19 @@ There are a handful of module types included by default, but it's also easy to c
 
 ### Initializing the Template
 
-Templates are added and updated on startup, so to get the template to show up in the admin panel or re-scan the sections you'll need to restart debugging/website. 
+Templates are added and updated on startup, which will run once your application has been deployed. To trigger this process in development you'll need to restart your debugging session.
 
 ## Pages
 
 Once you have a template in the system you can use the Pages section of the admin panel to create new pages.
 
-TODO: Explain the visual editor
+The UI for this area will be changing soon so expect to see new documentation soon.
+
+TODO: 
+
+- How to create WebDirectories & Pages
+- Editing Pages using the visual editor
+- 
+
+
 

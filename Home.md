@@ -11,7 +11,7 @@
 - Startup
 - [Routing](Routing)
 - [Pages](Pages)
-- Page Module Types
+- [Page Module Types](Page-Module-Types)
 - Cofoundry View Helper
 - Custom Entities
 - Media
@@ -31,6 +31,7 @@
 - Configuration Settings
 - Message Aggregator
 - Caching
+- [Data Model Annotations](Data-Model-Annotations)
 - Creating an Admin Module
 - Creating a Plugin
 - Rewrite Rules
