@@ -30,7 +30,12 @@ Here's a simple two-file example, where the data model has two text properties w
 using Cofoundry.Domain;
 using System.ComponentModel.DataAnnotations;
 
-public class MyCustomDataModel : IPageModuleDataModel, IPageModuleDisplayModel
+/// <summary>
+/// The data model defines the raw data saved to the database. In this
+/// simple scenario this class also represents the display model used
+/// in the view
+/// </summary>
+public class MyContentDataModel : IPageModuleDataModel, IPageModuleDisplayModel
 {
     [MaxLength(1000)]
     [Required]
@@ -43,7 +48,7 @@ public class MyCustomDataModel : IPageModuleDataModel, IPageModuleDisplayModel
 
 **MyContent.cshtml**
 ```
-@inherits CofoundryPageModule<MyCustomDataModel>
+@inherits CofoundryPageModule<MyContentDataModel>
 @using Cofoundry.Web
 
 @{
@@ -71,7 +76,113 @@ Most existing data annotations like `[Required]`, `[MaxLength(10)]` and `[Displa
 
 For more information see [Data Model Annotations](Data-Model-Annotations)
 
+### Customizing the Display Model
 
+Occasionally you might want to include extra data in your view or transform your data model in some way before rendering it. This is particularly important when include references to other entities like images and you want to include them in your display model.
+
+To allow for this Cofoundry lets you define a separate display model and mapping class that handles the transformation. Let's beef up our simple example with a couple of extra properties and create a new display model:
+
+**MyContentDataModel.cs**
+```csharp
+using Cofoundry.Domain;
+using System.ComponentModel.DataAnnotations;
+
+/// <summary>
+/// The data model defines the raw data saved to the database.
+/// </summary>
+public class MyContentDataModel : IPageModuleDataModel
+{
+    [MaxLength(1000)]
+    [Required]
+    public string Title { get; set; }
+
+    [Html(HtmlToolbarPreset.BasicFormatting)]
+    public string Description { get; set; }
+
+    [Image]
+    public int ThumbnailImageAssetId { get; set; }
+}
+```
+
+**MyContentDisplayModel.cs**
+```csharp
+using Cofoundry.Domain;
+
+/// <summary>
+/// The display model is the model that is passed through to the view
+/// </summary>
+public class MyContentDisplayModel : IPageModuleDisplayModel
+{
+    public string Title { get; set; }
+
+    public HtmlString Description { get; set; }
+
+    public ImageAssetRenderDetails ThumbnailImageAsset { get; set; }
+}
+```
+
+**MyContentDisplayModelMapper.cs**
+```csharp
+using Cofoundry.Domain;
+using Cofoundry.Core;
+
+/// <summary>
+/// The mapper supports DI which gives you fleibility in what data
+/// you want to include in the display model and how you want to 
+/// map it. Mapping is done in batch to improve performance when 
+/// the same module type is used multiple times on a page
+/// </summary>
+public class MyContentDisplayModelMapper : IPageModuleDisplayModelMapper<MyContentDataModel>
+{
+    private IImageAssetRepository _imageAssetRepository;
+
+    public MyContentDisplayModelMapper(
+        IImageAssetRepository imageAssetRepository
+        )
+    {
+        _imageAssetRepository = imageAssetRepository;
+    }
+
+    public IEnumerable<PageModuleDisplayModelMapperOutput> Map(
+        IEnumerable<PageModuleDisplayModelMapperInput<MyContentDataModel>> inputs, 
+        WorkFlowStatusQuery workflowStatus
+        )
+    {
+        var allImageAssetIds = inputs.Select(i => i.DataModel.ThumbnailImageAssetId);
+        var images = _imageAssetRepository.GetImageAssetRenderDetailsByIdRange(allImageAssetIds);
+
+        foreach (var input in inputs)
+        {
+            var output = new MyContentDisplayModel(); ;
+            output.Title = input.DataModel.Title;
+            output.Description = new HtmlString(input.DataModel.Description);
+            output.ThumbnailImageAsset = images.GetOrDefault(input.DataModel.ThumbnailImageAssetId);
+
+            yield return input.CreateOutput(output);
+        }
+    }
+}
+```
+
+**MyContent.cshtml**
+```
+@inherits CofoundryPageModule<MyContentDisplayModel>
+@using Cofoundry.Web
+
+@{
+    Cofoundry.Module.UseDescription("This is the description that shows up in the page module type selection UI");
+    Layout = null;
+}
+
+<img src="@Cofoundry.Routing.ImageAsset(Model.ThumbnailImageAsset)">
+<h2>@Model.Title</h2>
+@Cofoundry.Sanitizer.Sanitize(Model.Description)
+```
+
+## Bonus Extras
+
+- **List Context:** Implement `IListablePageModuleDisplayModel` on your display model if your module will appear in a list. This provides you with more information about where the module is positioned in the list.
+- **AutoMapperPageModuleDisplayModelMapper:** Your display model mapper can use `AutoMapperPageModuleDisplayModelMapper` as a base class if it just requires AutoMapper mapping.
 
 
 
