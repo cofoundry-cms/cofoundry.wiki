@@ -24,5 +24,5 @@ The helper is available by using `@Cofoundry`, for example:
 - **@Cofoundry.CurrentUser:** Helpers for accessing information about the currently logged in user
 - **@Cofoundry.UI:** Helper for accessing Cofoundry UI controls.
 - **@Cofoundry.Js:** Helper for working with javascript from .net code
-- **@Cofoundry.Sanitizer:** Helper for sanitizing html before it output to the page. You'd typically want to use this when redering out user inputted data which may be vulnerable to XSS attacks.
+- **@Cofoundry.Sanitizer:** Helper for sanitizing html before it output to the page. You'd typically want to use this when rendering out user inputted data which may be vulnerable to XSS attacks.
 - **@Cofoundry.Html:** Miscellaneous helper functions to make working work html views easier.

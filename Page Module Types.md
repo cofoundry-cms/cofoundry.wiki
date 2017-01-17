@@ -186,7 +186,7 @@ public class MyContentDisplayModelMapper : IPageModuleDisplayModelMapper<MyConte
 
 ## What's Happening Under The Hood
 
-Whilst most Cofoundry entities such as Pages, Users and Images are backed by *structured data* (sql tables), page module data is stored as *unstructured data* (serialized json). This helps us strike a balance between speed, integrity and flexibility. For page modules we sacrifice a little of this speed and data integrity to provide super flexibility, but we do have some measures in place to mitigate the downsides such as caching, batch lookups and dependency logging.
+Whilst most Cofoundry entities such as Pages, Users and Images are backed by *structured data* (relational sql tables), page module data is stored as *unstructured data* (serialized json). This helps us strike a balance between speed, integrity and flexibility. For page modules we sacrifice a little of this speed and data integrity to provide super flexibility, but we do have some measures in place to mitigate the downsides such as caching, batch lookups and dependency logging.
 
 TODO: Document `EntityDependencyAttribute` and `EntityDependencyCollectionAttribute`
 

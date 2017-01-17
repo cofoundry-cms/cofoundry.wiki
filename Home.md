@@ -13,7 +13,7 @@
 - [Pages](Pages)
 - [Page Module Types](Page-Module-Types)
 - [Cofoundry View Helper](Cofoundry-View-Helper)
-- Custom Entities
+- [Custom Entities](Custom Entities)
 - Media
 - Data Access
 - Mail
