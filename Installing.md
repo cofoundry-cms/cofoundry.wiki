@@ -36,7 +36,7 @@ For a typical website you'll want to install the [Cofoundry.Admin](https://www.n
 
 ### DI Integration Nuget Packages
 
-Cofoundry relies heavily on dependency injection, but does not depend on any specific DI framework. Instead you can integrate your favorite DI framework by installing one of the [Cofoundry Dependency Injection packages](https://www.nuget.org/packages?q=Cofoundry+DependencyInjection)
+Cofoundry relies heavily on dependency injection, but does not depend on any specific DI framework. Instead you can integrate your favourite DI framework by installing one of the [Cofoundry Dependency Injection packages](https://www.nuget.org/packages?q=Cofoundry+DependencyInjection)
 
 For more on how DI works in Cofoundry, see [Dependency Injection](Dependency+Injection)
 
