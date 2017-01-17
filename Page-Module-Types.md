@@ -78,7 +78,7 @@ For more information see [Data Model Annotations](Data-Model-Annotations)
 
 ### Customizing the Display Model
 
-Occasionally you might want to include extra data in your view or transform your data model in some way before rendering it. This is particularly important when include references to other entities like images and you want to include them in your display model.
+Occasionally you might want to include extra data in your view or transform your data model in some way before rendering it. This is particularly important when including references to other entities like images and you want to include them in your display model.
 
 To allow for this Cofoundry lets you define a separate display model and mapping class that handles the transformation. Let's beef up our simple example with a couple of extra properties and create a new display model:
 
