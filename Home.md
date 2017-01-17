@@ -12,7 +12,7 @@
 - [Routing](Routing)
 - [Pages](Pages)
 - [Page Module Types](Page-Module-Types)
-- Cofoundry View Helper
+- [Cofoundry View Helper](Cofoundry-View-Helper)
 - Custom Entities
 - Media
 - Data Access

@@ -1,6 +1,6 @@
 ﻿A *Page Module Type* represents a type of content that can be inserted into a section of a *page template* such as *Image*, *Plain Text* or *Raw Html*. Cofoundry includes some common types built in, but you can easily create your own custom types to represent more bespoke concepts, this gives you fine grained control over the data and markup building blocks that end users can use to create content on your website.
 
-## Cofoundry Page Module Types
+## Built-in Page Module Types
 
 - **Document:** A simple link to download a document asset
 - **HorizontalLine:** A horizontal line indicating a thematic break in content
@@ -15,7 +15,7 @@
 - **VimeoVideo:** An embedded a Vimeo video
 - **YouTubeVideo:** An embedded YouTube video
 
-## Creating A Page Module Type
+## Custom Page Module Types
 
 Creating a basic page module type is pretty simple, it just requires two files, a data model and a view file. Additional features allow you to customize the display model mapping process and have more control over the model that is sent to the view file.
 
@@ -183,6 +183,12 @@ public class MyContentDisplayModelMapper : IPageModuleDisplayModelMapper<MyConte
 
 - **List Context:** Implement `IListablePageModuleDisplayModel` on your display model if your module will appear in a list. This provides you with more information about where the module is positioned in the list.
 - **AutoMapperPageModuleDisplayModelMapper:** Your display model mapper can use `AutoMapperPageModuleDisplayModelMapper` as a base class if it just requires AutoMapper mapping.
+
+## What's Happening Under The Hood
+
+Whilst most Cofoundry entities such as Pages, Users and Images are backed by *structured data* (sql tables), page module data is stored as *unstructured data* (serialized json). This helps us strike a balance between speed, integrity and flexibility. For page modules we sacrifice a little of this speed and data integrity to provide super flexibility, but we do have some measures in place to mitigate the downsides such as caching, batch lookups and dependency logging.
+
+TODO: Document `EntityDependencyAttribute` and `EntityDependencyCollectionAttribute`
 
 
 
