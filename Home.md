@@ -16,7 +16,7 @@
 - [Custom Entities](Custom Entities)
 - [Custom Entity Details Pages](Custom Entity-Details-Pages)
 - [Images](Images)
-- [Documents]
+- [Documents](Documents)
 - Data Access
 - Mail
 - Background Tasks
