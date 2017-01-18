@@ -163,9 +163,13 @@ Implement this interface to define custom terminology to use in the UI for a cus
 
 - **CustomTerms:** A dictionary of any custom terminology to use when displaying the custom entity, e.g. Title, Url Slug. You can use the values in `CustomizableCustomEntityTermKeys` constants class for the keys.
 
-## Creating a Dynamic Custom Entity Definition Page
+## Accessing & Displaying Custom Entity Data
 
-To dynamic create a details page for every custom entity (e.g. a blog article or product details page) follow the guidance [here](Creating-a-Custom-Entity-Details-Page).
+Custom entity data can be used in a number of different ways:
+
+- **Repository Access:** `ICustomEntityRepository` gives you a wide range of data access apis that you can use in any way you choose
+- **Page Modules:** 
+- **Custom Entity Details Page:** To dynamically create a details page for every custom entity (e.g. a blog article or product details page) follow the guidance [here](Creating-a-Custom-Entity-Details-Page).
 
 ## What's Happening Under The Hood
 

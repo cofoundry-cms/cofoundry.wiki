@@ -14,7 +14,9 @@
 - [Page Module Types](Page-Module-Types)
 - [Cofoundry View Helper](Cofoundry-View-Helper)
 - [Custom Entities](Custom Entities)
-- Media
+- [Custom Entity Details Pages](Custom Entity-Details-Pages)
+- [Images](Images)
+- [Documents]
 - Data Access
 - Mail
 - Background Tasks
