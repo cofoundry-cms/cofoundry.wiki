@@ -72,7 +72,7 @@ The Nuget installation is intended to be unobtrusive to avoid causing conflicts 
 
 3. Cofoundry will have added a couple more settings to the `appSettings` node in your Web.config file. Changing these aren't essential to running the site, but can be changed if you're using these features.
 
-4. Create or amend your Startup.cs file to bootstrap Cofoundry:
+4. Amend or [create](https://www.asp.net/aspnet/overview/owin-and-katana/owin-startup-class-detection) your Startup.cs file to bootstrap Cofoundry:
 
 ```
 using Cofoundry.Plugins.DependencyInjection.AutoFac.Web;

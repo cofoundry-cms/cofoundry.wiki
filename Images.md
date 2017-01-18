@@ -64,7 +64,7 @@ public class ImageExample
 
 ## Getting Image Data
 
-The simplest way to get image data is using an instance of `IImageAssetRepository` from the DI container.
+The simplest way to get image data is by resolving an instance of `IImageAssetRepository` from the DI container.
 
 ```csharp
 public class ImageExample
@@ -91,4 +91,4 @@ public class ImageExample
 }
 ```
 
-Alternatively you can request an instance of `CofoundryDbContext` and use Entity Framework to completely customize your query.
+Alternatively you can resolve an instance of `CofoundryDbContext` from the DI container and use Entity Framework to completely customize your query.

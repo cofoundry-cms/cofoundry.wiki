@@ -19,7 +19,6 @@ The [Cofoundry View Helper](Cofoundry-View-Helper) is the best way to access thi
 
 /* From an id (see warning below) */
 <img src="@Cofoundry.Routing.DocumentAsset(3)">
-
 ```
 
 Warning: Generating a url from just a document asset id involves getting more information about the document from the database. It is recommended that you try to include the full `DocumentAssetRenderDetails` object in your view model to take advantage of batch requests and async methods.
@@ -50,7 +49,7 @@ public class DocumentExample
 
 ## Getting Document Data
 
-The simplest way to get image data is using an instance of `IDocumentAssetRepository` from the DI container.
+The simplest way to get document data is by resolving an instance of `IDocumentAssetRepository` from the DI container.
 
 ```csharp
 public class DocumentExample
@@ -77,4 +76,4 @@ public class DocumentExample
 }
 ```
 
-Alternatively you can request an instance of `CofoundryDbContext` and use Entity Framework to completely customize your query.
+Alternatively you can resolve an instance of `CofoundryDbContext` from the DI container and use Entity Framework to completely customize your query.

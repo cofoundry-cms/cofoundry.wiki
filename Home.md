@@ -17,7 +17,7 @@
 - [Custom Entity Details Pages](Custom Entity-Details-Pages)
 - [Images](Images)
 - [Documents](Documents)
-- Data Access
+- [Data Access](Data Access)
 - Mail
 - Background Tasks
 - Custom Error Pages
@@ -28,7 +28,7 @@
 - Dependency Injection
 - Startup Tasks
 - Auto Update
-- CQS
+- [CQS](CQS)
 - Permissions
 - Configuration Settings
 - Message Aggregator
