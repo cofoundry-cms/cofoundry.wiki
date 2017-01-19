@@ -29,7 +29,7 @@
 - Startup Tasks
 - Auto Update
 - [CQS](CQS)
-- Permissions
+- [Permissions](Permissions)
 - Configuration Settings
 - Message Aggregator
 - Caching

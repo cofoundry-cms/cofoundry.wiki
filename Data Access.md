@@ -7,6 +7,8 @@ Under the covers Cofoundry uses a lightweight [CQS](CQS) framework to structure 
 - Integrated permission handling
 - Integrated logging
 
+Detailed information available [here](CQS) 
+
 ## Repositories
 
 The one drawback of using a CQS framework is discoverability. To remedy this we've implemented some lightweight repositories that you can take advantage of to get easy to find method with intellisense support. The following repositories are registered with the DI container:
