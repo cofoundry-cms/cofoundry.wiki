@@ -38,6 +38,7 @@
 - Creating a Plugin
 - Rewrite Rules
 - Included Page Module Types
+- [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
 
 ## Plugins
 
