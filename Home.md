@@ -27,7 +27,7 @@
 - Terminology
 - Dependency Injection
 - Startup Tasks
-- Auto Update
+- [Auto Update](Auto-Update)
 - [CQS](CQS)
 - [Permissions](Permissions)
 - Configuration Settings

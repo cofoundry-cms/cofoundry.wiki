@@ -8,7 +8,7 @@ Most of the time we use the auto-update framework for adding tables and other ob
 
 The convention is to put all our installation code into an 'Install' directory:
 
-![Auto-update folder structure](images\autoupdate-spasite-folders.png)
+![Auto-update folder structure](images/autoupdate-spasite-folders.png)
 
 #### UpdatePackageFactory
 
