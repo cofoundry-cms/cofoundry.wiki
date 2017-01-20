@@ -6,13 +6,11 @@ Currently there isn't default implementation included in the main package, inste
 
 Simply create a class that inherits from either `IRecurringBackgroundTask` or `IAsyncRecurringBackgroundTask` and implement the `Execute[Async]` method. [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire) supports constructor injection so typically the background task will be lightweight and we can just execute a command using a CommandExecutor. E.g.
 
-```
+```csharp
 using Cofoundry.Core.BackgroundTasks;
 
 public class ImportDataBackgroundTask : IAsyncRecurringBackgroundTask
 {
-    #region constructor
-
     private readonly ICommandExecutor _commandExecutor;
 
     public ImportDataBackgroundTask(
@@ -22,23 +20,17 @@ public class ImportDataBackgroundTask : IAsyncRecurringBackgroundTask
         _commandExecutor = commandExecutor;
     }
 
-    #endregion
-
-    #region execution
-
     public Task ExecuteAsync()
     {
         var command = new ImportDataCommand();
         return _commandExecutor.ExecuteAsync(command);
     }
-
-    #endregion
 }
 ```
 
 Once this has been created you'll need to register your background task by creating a registration class that implements `IBackgroundTaskRegistration`. You can then use the `IBackgroundTaskScheduler` to schedule your tasks to run at a specific interval. Note that the smallest interval is 1 minute, and that execution times are UTC time. Example:
 
-```
+```csharp
 using Cofoundry.Core.BackgroundTasks;
 
 public class BackgroundTaskRegistration : IBackgroundTaskRegistration

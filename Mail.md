@@ -54,7 +54,8 @@ public class ExampleNotificationMailTemplate : IMailTemplate
 **ExampleNotificationMailTemplate_Html.cshtml**
 
 Note that the html template file should have the **'_Html'** postfix
-```
+
+```html
 @inherits EmailTemplateBase<ExampleNotificationMailTemplate>
 @using Cofoundry.Core.Mail
 
@@ -77,7 +78,8 @@ Note that the html template file should have the **'_Html'** postfix
 **ExampleNotificationMailTemplate_Text.cshtml**
 
 Note that the plain text template file should have the **'_Text'** postfix
-```
+
+```csharp
 @inherits EmailTemplateBase<ExampleNotificationMailTemplate>
 @using Cofoundry.Core.Mail
 
