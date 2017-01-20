@@ -5,7 +5,8 @@
 - [Sample Projects](Sample-Projects)
 - [Installing](Installing)
 - [Status and Roadmap](Status-and-Roadmap)
-
+- [Feedback & Community](Feedback-&-Community)
+- 
 ## Basic Features
 
 - Startup
@@ -20,13 +21,13 @@
 - [Data Access](Data Access)
 - [Mail](Mail)
 - [Background Tasks](Background-Tasks)
-- Custom Error Pages
+- [Custom Error Pages](Custom Error Pages)
 - Locales & Localization
 
 ## Advanced
 
 - Terminology
-- Dependency Injection
+- [Dependency Injection](Dependency-Injection)
 - Startup Tasks
 - [Auto Update](Auto-Update)
 - [CQS](CQS)
