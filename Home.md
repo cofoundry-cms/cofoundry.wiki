@@ -6,7 +6,7 @@
 - [Installing](Installing)
 - [Status and Roadmap](Status-and-Roadmap)
 - [Feedback & Community](Feedback-&-Community)
-- 
+
 ## Basic Features
 
 - Startup
@@ -38,7 +38,7 @@
 - [Data Model Annotations](Data-Model-Annotations)
 - Creating an Admin Module
 - Creating a Plugin
-- Rewrite Rules
+- [Rewrite Rules](Rewrite Rules)
 - Included Page Module Types
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
 
