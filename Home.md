@@ -18,9 +18,10 @@
 - [Images](Images)
 - [Documents](Documents)
 - [Data Access](Data Access)
-- Mail
-- Background Tasks
+- [Mail](Mail)
+- [Background Tasks](Background-Tasks)
 - Custom Error Pages
+- Locales & Localization
 
 ## Advanced
 
