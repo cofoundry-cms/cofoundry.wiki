@@ -6,6 +6,7 @@
 - [Installing](Installing)
 - [Status and Roadmap](Status-and-Roadmap)
 - [Feedback & Community](Feedback-&-Community)
+- Terminology
 
 ## Basic Features
 
@@ -26,21 +27,20 @@
 
 ## Advanced
 
-- Terminology
 - [Dependency Injection](Dependency-Injection)
 - [Startup Tasks](Startup-Tasks)
 - [Auto Update](Auto-Update)
 - [CQS](CQS)
 - [Permissions](Permissions)
 - Configuration Settings
-- Message Aggregator
+- [Message Aggregator](Message-Aggregator)
 - Caching
 - [Data Model Annotations](Data-Model-Annotations)
-- Creating an Admin Module
-- Creating a Plugin
 - [Rewrite Rules](Rewrite Rules)
 - Included Page Module Types
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
+- Creating an Admin Module
+- Creating a Plugin
 
 ## Plugins
 
@@ -54,3 +54,4 @@
 ## References
 
 - [SQL DML Cheat Sheet](SQL-DML-Cheat-Sheet)
+- [Subscribable Messages](Subscribable-Messages)
