@@ -22,7 +22,7 @@
 - [Mail](Mail)
 - [Background Tasks](Background-Tasks)
 - [Custom Error Pages](Custom Error Pages)
-- Locales & Localization
+- [Locales & Localization](Locales-&-Localization)
 
 ## Advanced
 
