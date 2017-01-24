@@ -16,8 +16,7 @@
 - [PageVersionModuleDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionModuleDeletedMessage.cs)
 - [PageVersionModuleMovedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionModuleMovedMessage.cs)
 - [PageVersionModuleUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionModuleUpdatedMessage.cs)
-- [PageVersionUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionUpdatedMessage.cs)
-
+- 
 #### Custom Entities
 
 - [ICustomEntityContentUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/ICustomEntityContentUpdatedMessage.cs)
@@ -29,7 +28,7 @@
 - [CustomEntityPublishedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityPublishedMessage.cs)
 - [CustomEntityUnPublishedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityUnPublishedMessage.cs)
 - [CustomEntityUrlChangedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityUrlChangedMessage.cs)
-- [CustomEntityVersionDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionDeletedMessage.cs)
+- [CustomEntityDraftVersionDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityDraftVersionDeletedMessage.cs)
 - [CustomEntityVersionModuleAddedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionModuleAddedMessage.cs)
 - [CustomEntityVersionModuleDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionModuleDeletedMessage.cs)
 - [CustomEntityVersionModuleMovedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionModuleMovedMessage.cs)

@@ -15,14 +15,14 @@
 - [Pages](Pages)
 - [Page Module Types](Page-Module-Types)
 - [Cofoundry View Helper](Cofoundry-View-Helper)
-- [Custom Entities](Custom Entities)
-- [Custom Entity Details Pages](Custom Entity-Details-Pages)
+- [Custom Entities](Custom-Entities)
+- [Custom Entity Details Pages](Custom-Entity-Details-Pages)
 - [Images](Images)
 - [Documents](Documents)
-- [Data Access](Data Access)
+- [Data Access](Data-Access)
 - [Mail](Mail)
 - [Background Tasks](Background-Tasks)
-- [Custom Error Pages](Custom Error Pages)
+- [Custom Error Pages](Custom-Error-Pages)
 - [Locales & Localization](Locales-&-Localization)
 
 ## Advanced
@@ -32,13 +32,13 @@
 - [Auto Update](Auto-Update)
 - [CQS](CQS)
 - [Permissions](Permissions)
-- Configuration Settings
+- [Configuration Settings](Configuration-Settings)
 - [Message Aggregator](Message-Aggregator)
-- Caching
+- [Caching](Caching)
 - [Data Model Annotations](Data-Model-Annotations)
-- [Rewrite Rules](Rewrite Rules)
-- Included Page Module Types
+- [Rewrite Rules](Rewrite-Rules)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
+- User Areas
 - Creating an Admin Module
 - Creating a Plugin
 
