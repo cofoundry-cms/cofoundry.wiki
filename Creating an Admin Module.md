@@ -1,0 +1,5 @@
+﻿Cofoundry has always been designed with the knowledge that it's impossible to develop a framework that accounts for all eventualities, and with any sizable application there is usually a need to create some level of functionality that is completely custom, whether it be a customized import process, integration with existing data or the ability to edit complex data structures.
+
+The Cofoundry admin panel uses a modular system that let's you slot in your own sections into the UI. An admin module simply points to a route so technically you can use any front-end framework you like to implement your section, but in most cases you'll want to use the Cofoundry admin framework which is implemented in Angular.js.
+
+*We'll be adding more documentation here once we've got a good sample put together. For now the best thing is to check out the source code for [Cofoundry.Web.Admin](https://github.com/cofoundry-cms/cofoundry/tree/master/src/Cofoundry.Web.Admin/Admin/Modules) which uses the same modular system*
