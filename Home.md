@@ -40,7 +40,7 @@
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
 - [User Areas](User-Areas)
 - Creating an Admin Module
-- Creating a Plugin
+- [Creating a Plugin](Creating-a-Plugin)
 
 ## Plugins
 
