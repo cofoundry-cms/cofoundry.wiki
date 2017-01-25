@@ -38,7 +38,7 @@
 - [Data Model Annotations](Data-Model-Annotations)
 - [Rewrite Rules](Rewrite-Rules)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
-- User Areas
+- [User Areas](User-Areas)
 - Creating an Admin Module
 - Creating a Plugin
 
@@ -55,3 +55,4 @@
 
 - [SQL DML Cheat Sheet](SQL-DML-Cheat-Sheet)
 - [Subscribable Messages](Subscribable-Messages)
+- Common Cofoundry settings
