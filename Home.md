@@ -55,4 +55,4 @@
 
 - [SQL DML Cheat Sheet](SQL-DML-Cheat-Sheet)
 - [Subscribable Messages](Subscribable-Messages)
-- Common Cofoundry settings
+- [Common Config Settings](Common-Config-Settings)
