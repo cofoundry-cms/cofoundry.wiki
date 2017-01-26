@@ -62,7 +62,7 @@ The Nuget installation is intended to be unobtrusive to avoid causing conflicts 
 
 1. Open your *Web.config* and add a connection string named 'Cofoundry' that points to the database you just created
 
-```
+```xml
 <connectionStrings>
   <add name="Cofoundry" connectionString="Server=.\sqlexpress;Database=MyCofoundrySite;Integrated Security=True;MultipleActiveResultSets=True" providerName="System.Data.SqlClient" />
 </connectionStrings>
@@ -70,32 +70,35 @@ The Nuget installation is intended to be unobtrusive to avoid causing conflicts 
 
 2. Generate a [machine key](http://www.developerfusion.com/tools/generatemachinekey/) and replace the placeholder machineKey element.
 
-3. Cofoundry will have added a couple more settings to the `appSettings` node in your Web.config file. Changing these aren't essential to running the site, but can be changed if you're using these features.
+3. Amend or [create](https://www.asp.net/aspnet/overview/owin-and-katana/owin-startup-class-detection) your Startup.cs file to bootstrap Cofoundry:
 
-4. Amend or [create](https://www.asp.net/aspnet/overview/owin-and-katana/owin-startup-class-detection) your Startup.cs file to bootstrap Cofoundry:
-
-```
+```csharp
+using Microsoft.Owin;
+using Owin;
 using Cofoundry.Plugins.DependencyInjection.AutoFac.Web;
 using Cofoundry.Web;
-```
-...
-```
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        // A DI integration package must be run before the main Cofoundry registration.
-        // To add your own dependency registrations, you can implement an IDependencyRegistration
-        // or use the overload to provide additional configuration
-        app.UseCofoundryAutoFacIntegration();
 
-        // Register Cofoundry into the pipeline. As part of this process it also initializes 
-        // MVC/WebApi and runs additional startup tasks.
-        app.UseCofoundry();
-    }
+[assembly: OwinStartup(typeof(MySite.Startup))]
+
+namespace MySite 
+{
+    public class Startup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            // A DI integration package must be run before the main Cofoundry registration.
+            // To add your own dependency registrations, you can implement an IDependencyRegistration
+            // or use the overload to provide additional configuration
+            app.UseCofoundryAutoFacIntegration();
+    
+            // Register Cofoundry into the pipeline. As part of this process it also initializes 
+            // MVC/WebApi and runs additional startup tasks.
+            app.UseCofoundry();
+        }
+    } 
 }
 ```
-4. Remove the RouteConfig.cs and any configuration code in the `Global.asax` startup file. Cofoundry will register MVC/Web Api and run any extra startup tasks automatically, for more information on the startup process see *TODO: Not yet documented*.
+4. Remove the RouteConfig.cs and any configuration code in the `Global.asax` startup file. Cofoundry will register MVC/Web Api and run any extra startup tasks automatically, for more information on the startup process see [Website Startup](Website-Startup).
 
 5. Start the application and you will be greeted with the setup screen, use this to register an administrator account.
  

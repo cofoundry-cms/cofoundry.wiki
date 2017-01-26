@@ -1,4 +1,5 @@
 ﻿There are a few places in Cofoundry that auto-generate data entry forms from annotated POCO data models, such as [Page Module Types](Page Module Types) and [Custom Entities](Custom-Entities).  
+
 ## Primitive Types
 
 Primitive types such as `string` and `int` will be given a basic editor that corresponds with their type, which can be overridden by adding a data annotation, for example a `string` property automatically generates a single line text input, but you can use the `[MultiLineText]` attribute to turn this into a textarea.

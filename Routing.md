@@ -2,11 +2,11 @@
 
 Cofoundry has content management features that let you create and manage your website pages dynamically using templates.
 
-For more information see the [Pages documentation](Pages)
+For more information about dynamic page routing see the [Pages documentation](Pages)
 
 ## Rule Base Routing
 
-Cofoundry supports traditional rule based routing so you can use regular MVC controllers and actions as normal, however to support dynamic pages Cofoundry has to control the registration of routes. To register your rule based routes you should implement an `IRouteRegistration` class, which will automatically be picked up by the Dependency Injector system injected into the Cofoundry route registration at the right time.
+Cofoundry also supports traditional rule based routing so you can use regular MVC controllers and actions as normal, however to support dynamic pages Cofoundry has to control the registration of routes. To register your rule based routes you should implement an `IRouteRegistration` class, which will automatically be picked up by the Dependency Injector system injected into the Cofoundry route registration at the right time.
 
 #### Example IRouteRegistration
 

@@ -8,9 +8,8 @@
 - [Feedback & Community](Feedback-&-Community)
 - Terminology
 
-## Basic Features
+## Content Management
 
-- Startup
 - [Routing](Routing)
 - [Pages](Pages)
 - [Page Module Types](Page-Module-Types)
@@ -19,14 +18,18 @@
 - [Custom Entity Details Pages](Custom-Entity-Details-Pages)
 - [Images](Images)
 - [Documents](Documents)
+- [Custom Error Pages](Custom-Error-Pages)
+- [Locales & Localization](Locales-&-Localization)
+- [Data Model Annotations](Data-Model-Annotations)
+- [User Areas](User-Areas)
+- [Rewrite Rules](Rewrite-Rules)
+
+## Framework
+
+- [Website Startup](Website-Startup)
 - [Data Access](Data-Access)
 - [Mail](Mail)
 - [Background Tasks](Background-Tasks)
-- [Custom Error Pages](Custom-Error-Pages)
-- [Locales & Localization](Locales-&-Localization)
-
-## Advanced
-
 - [Dependency Injection](Dependency-Injection)
 - [Startup Tasks](Startup-Tasks)
 - [Auto Update](Auto-Update)
@@ -35,10 +38,13 @@
 - [Configuration Settings](Configuration-Settings)
 - [Message Aggregator](Message-Aggregator)
 - [Caching](Caching)
-- [Data Model Annotations](Data-Model-Annotations)
-- [Rewrite Rules](Rewrite-Rules)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
-- [User Areas](User-Areas)
+- [Bundling & Minification](Bundling & Minification)
+- [AutoMapper](AutoMapper)
+
+
+## Extensibility
+
 - [Creating an Admin Module](Creating-an-Admin-Module)
 - [Creating a Plugin](Creating-a-Plugin)
 
