@@ -39,7 +39,7 @@
 - [Message Aggregator](Message-Aggregator)
 - [Caching](Caching)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
-- [Bundling & Minification](Bundling & Minification)
+- [Bundling & Minification](Bundling-&-Minification)
 - [AutoMapper](AutoMapper)
 
 

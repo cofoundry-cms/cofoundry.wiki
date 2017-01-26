@@ -21,3 +21,7 @@ public class BundleRegistration : IBundleRegistration
     }
 }
 ```
+
+## Bundle Settings
+
+- **Cofoundry:Optimization:ForceBundling** By default css/js is only bundled in release mode, set this to true to override this behavior (only applicable when using the asp.net bundling system).

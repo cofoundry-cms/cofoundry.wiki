@@ -1,8 +1,8 @@
-﻿We intend to add a handful of sample projects to show the different ways in which you can use Cofoundry, but for now we have just one:
+﻿The sample sites are the best way to get a feel for how a Cofoundry site works and what the code looks like. 
 
 ## [Cofoundry.Samples.SimpleSite](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
 
-A simple website implementing core features of Cofoundry including:
+A simple website implementing content management and some framework features including:
 
 - Startup registration
 - Page Templates
@@ -14,8 +14,8 @@ A simple website implementing core features of Cofoundry including:
 - A simple contact form
 - Email notifications & Email Templating
 - Bundling Registration
-- Registering services with the DI container
 - Custom error pages
+- Configuration Settings
 
 [View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
 
