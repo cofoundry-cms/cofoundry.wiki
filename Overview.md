@@ -2,7 +2,7 @@
 
 We see the role of developing an application as very separate from managing content and so we don't try and jam everything into the same GUI, instead focusing on modular and extensible code-first tools for building sites and a simple, clean interface for managing them.
 
-![Cofoundry component overview](images\Overview.png)
+![Cofoundry component overview](images/Overview.png)
 
 ### Content Management
 
