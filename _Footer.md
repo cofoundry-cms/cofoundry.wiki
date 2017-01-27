@@ -1,1 +1,1 @@
-[Docs Index](https://github.com/cofoundry-cms/cofoundry/wiki/)  |  [Cofoundry.org](http://www.cofoundry.org)
+[Docs Index](https://github.com/cofoundry-cms/cofoundry/wiki/)  |  [Cofoundry.org](http://www.cofoundry.org) | [Code](https://github.com/cofoundry-cms/cofoundry)
