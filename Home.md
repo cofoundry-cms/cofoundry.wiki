@@ -6,7 +6,6 @@
 - [Installing](Installing)
 - [Status and Roadmap](Status-and-Roadmap)
 - [Feedback & Community](Feedback-&-Community)
-- Terminology
 
 ## Content Management
 
