@@ -1,6 +1,6 @@
-﻿Cofoundry is an open source .Net application framework and content management platform. Whilst the content management and website tools are a large part of Cofoundry, the functionality is entirely optional and our base framework is available to you to use in any .Net application.
+﻿Cofoundry is an open source .Net application framework and content management platform. Whilst content management and website tools are a large part of Cofoundry, the functionality is entirely optional and our base framework is available to you to use in any .Net application.
 
-We see the role of developing an application as very separate from managing content and so we don't try and jam everything into the same GUI, instead focusing on modular and extensible code-first tools for building sites and a simple, clean interface for managing them.
+We see the role of developing an application as very separate from managing content and so we don't try and jam everything into the same management GUI, instead we focus on modular and extensible code-first tools for building sites and a simple, clean interface for managing them.
 
 ## Components
 
