@@ -1,4 +1,4 @@
-﻿Cofoundry has automatic update system that runs when the application is started. This mainly runs sql scripts, but it can also run .net code too.
+﻿Cofoundry has an automatic update system that runs when the application is started. This mainly runs sql scripts, but it can also run .net code too.
 
 When adding your own custom objects it is advised that you take advantage of this framework to manipulate the database or make any other changes. This means that any changes are tracked in version control and can be automatically applied to any development or deployment environment.
 
