@@ -2,9 +2,80 @@
 
 ## Managing Roles & Permissions
 
-Roles & permissions can be managed through the admin panel.
+Roles & permissions can be managed either through the admin panel or in code.
 
-We're also working on a mechanism to add roles and set permissions from code. See [issue #27](https://github.com/cofoundry-cms/cofoundry/issues/27) 
+#### Managing Roles in the Admin Panel
+
+Roles can be managed in the admin panel in the *Roles* section, where you can add, remove and update permissions on a role. Note that the two built-in roles (*Anonymous* and *Super Administrator*) cannot be deleted from the admin panel because they are used internally by Cofoundry. You can manage the permissions assigned to the anonymous role.
+
+#### Managing Roles in Code
+
+Managing roles in code has the advantage of automatically being added to the system on startup. Additionally you also define a unique string code for the role that makes it easier and more reliable to query the role programmatically.
+
+To define a role in code, create a class that implements `IRoleDefinition`:
+
+```csharp
+using Cofoundry.Domain;
+
+public class MarketingRole : IRoleDefinition
+{
+    public const string RoleCode = "MKT";
+
+    /// <summary>
+    /// The role title is used to identify the role and select it in the admin 
+    /// UI and therefore must be unique. Max 50 characters.
+    /// </summary>
+    public string Title { get { return "Marketing"; } }
+
+    /// <summary>
+    /// The specialist role type code is a unique three letter code that
+    /// can be used to reference the role programatically. The code must be unique
+    /// and convention is to use upper case, although code matching is case insensitive.
+    /// </summary>
+    public string SpecialistRoleTypeCode { get { return RoleCode; } }
+
+    /// <summary>
+    /// A role must be assigned to a user area, in this case we are adding it to
+    /// the Cofoundry user area.
+    /// </summary>
+    public string UserAreaCode { get { return CofoundryAdminUserArea.AreaCode; } }
+}
+
+```
+
+To add permissions to this role you define a class that implements `IRoleInitializer<TRoleDefinition>`
+
+```csharp
+using Cofoundry.Domain;
+
+public class MarketingRoleInitializer : IRoleInitializer<MarketingRole>
+{
+    /// <summary>
+    /// This method determins what permissions the role has. To help do this
+    /// you are provided with a collection of all permissions in the system and
+    /// you can query the collection to either filter out permissions you dont want
+    /// or create a new collection and mix permissions in that you do want. There are
+    /// a number of extension method on the collection that make this easier.
+    /// </summary>
+    public IEnumerable<IPermission> GetPermissions(IEnumerable<IPermission> allPermissions)
+    {
+        return allPermissions
+            .ExceptDeletePermissions()
+            .ExceptUserManagementPermissions()
+            .ExceptEntityPermissions<RoleEntityDefinition>()
+            .ExceptPermission<SettingsAdminModulePermission>()
+            ;
+    }
+}
+```
+
+The permissions are only added when a role is first created. This is done because after a role is created it can then be managed in the admin panel and otherwise any changes made would be undone when the role initializer was run again.
+
+If you want to force roles to update from the code definition you can execute `RegisterDefinedRolesCommand` from you code and set the `UpdateExistingRoles` property to true.
+
+#### Customizing the Anonymous Role
+
+By default the anonymous role only includes read permissions to entities (excluding users). If you want to cuszomize this you can create a class that inherits from `IRoleInitializer<AnonymousRole>` in the same way as described above for custom roles.
 
 ## Creating Permissions
 
