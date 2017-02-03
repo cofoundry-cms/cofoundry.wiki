@@ -139,6 +139,21 @@ public class MailExample
 }
 ```
 
+Note that by default *SendMode* setting is set to *LocalDrop* to prevent accidentally sending out emails when debugging. In a production scenario you'll want to change the setting to *Send*. I.e. in your config transform for production:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
+
+  <appSettings>
+  
+    <add key="Cofoundry:Mail:SendMode" value="Send" xdt:Transform="Replace" xdt:Locator="Match(key)"/>
+    
+  </appSettings>
+  
+</configuration>
+```
+
 #### From Addresses
 
 You can set the default from address using the **Cofoundry:Mail:DefaultFromAddress** application setting in your config file.
