@@ -32,7 +32,7 @@
 - [Startup Tasks](Startup-Tasks)
 - [Auto Update](Auto-Update)
 - [CQS](CQS)
-- [Permissions](Permissions)
+- [Roles & Permissions](Roles-&-Permissions)
 - [Configuration Settings](Configuration-Settings)
 - [Message Aggregator](Message-Aggregator)
 - [Caching](Caching)
