@@ -127,7 +127,7 @@ using Cofoundry.Domain;
 using Cofoundry.Core;
 
 /// <summary>
-/// The mapper supports DI which gives you fleibility in what data
+/// The mapper supports DI which gives you flexibility in what data
 /// you want to include in the display model and how you want to 
 /// map it. Mapping is done in batch to improve performance when 
 /// the same module type is used multiple times on a page
