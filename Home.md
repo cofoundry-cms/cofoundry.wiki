@@ -10,8 +10,8 @@
 ## Content Management
 
 - [Routing](Routing)
-- [Page Templates](Page-Templates)
 - [Pages](Pages)
+- [Page Templates](Page-Templates)
 - [Page Module Types](Page-Module-Types)
 - [Cofoundry View Helper](Cofoundry-View-Helper)
 - [Custom Entities](Custom-Entities)
