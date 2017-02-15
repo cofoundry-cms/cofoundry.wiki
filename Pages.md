@@ -24,10 +24,23 @@ A special [Custom Entity Details](Custom-Entity-Details-Pages) page type can be 
 
 ## Editing Content
 
-TODO: 
+While pages and directories can be managed in their sections of the admin panel, editing the content of the page is done inline while browsing the page. We refer to this inline editor as the **Visual Editor**. To show the visual editor simply browse to the page you want to edit while logged in and click on the *Edit Draft* button to start editing.
 
-- How to create WebDirectories & Pages
-- Editing Pages using the visual editor
+![VisualEditor](images/VisualEditor.png)
+
+You build up page content by using *Sections* and *Modules*. Your template will define areas of the page that can contain managed content, these are *Sections* and each section can contain 0 or more *Modules*. 
+
+When you define section in your template you can specify whether the section allows multiple modules or not and you can restrict the types of modules that a user can place within a section. We have some built-in module types, but you can easily create your own - a module is just a razor view file and a .Net class.
+
+For more detail on this see the documentation for [Page Templates](Page-Templates) and [Page Module Types](Page-Module-Types).
+
+*Note that there is an issue with using Visual Studio's Browser Link feature while using the visual editor. See [issue 62](https://github.com/cofoundry-cms/cofoundry/issues/62)*
+
+#### Content Flexibility
+
+Cofoundry supports for a wide range of content management styles. If you want to give content editors more flexibility you can create more generic templates that allow a wide range of building-block style modules, or if you have a very specific design you can restrict module choice so content editors can't break the design of the site. If you trust your content editors and you want to allow total freedom you can also just place a single section that allows the raw html module.
+
+
 
 
 
