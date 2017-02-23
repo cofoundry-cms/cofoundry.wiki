@@ -1,4 +1,4 @@
-﻿Cofoundry allows you to define custom *User Areas* so you can create member only areas or enhanced experiences for your singed-up users.
+﻿Cofoundry allows you to define custom *User Areas* so you can create member only areas or enhanced experiences for your signed-up users.
 
 The Cofoundry admin panel is itself a user area and so you can benefit from the same level of security and features such as roles, permission, password recovery and auditing. 
 
