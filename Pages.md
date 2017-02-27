@@ -34,8 +34,6 @@ When you define section in your template you can specify whether the section all
 
 For more detail on this see the documentation for [Page Templates](Page-Templates) and [Page Module Types](Page-Module-Types).
 
-*Note that there is an issue with using Visual Studio's Browser Link feature while using the visual editor. See [issue 62](https://github.com/cofoundry-cms/cofoundry/issues/62)*
-
 #### Content Flexibility
 
 Cofoundry supports a wide range of content management styles. If you want to give content editors flexibility you can create more generic templates that allow a wide range of building-block style modules, or if you have a very specific design you can restrict module choice so content editors can't break the design of the site. If you trust your content editors and you want to allow total freedom you can instead place a single section that allows the raw html module.
