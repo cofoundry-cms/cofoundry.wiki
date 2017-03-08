@@ -18,6 +18,8 @@ The one drawback of using a CQS framework is discoverability. To remedy this we'
 - `ICustomEntityRepository`
 - `IPageRepository`
 - `IPageModuleTypeRepository`
+- `IUserRepository`
+- `IRoleRepository`
 - `IRewriteRuleRepository`
 
 ## Entity Framework
