@@ -1,6 +1,8 @@
-﻿The sample sites are the best way to get a feel for how a Cofoundry site works and what the code looks like. 
+## Complete Sample Sites
 
-## [Cofoundry.Samples.SimpleSite](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
+The complete sample sites are the best way to get a feel for how a Cofoundry site works and what the code looks like. 
+
+### [Cofoundry.Samples.SimpleSite](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
 
 A simple website implementing content management and some framework features including:
 
@@ -20,7 +22,7 @@ A simple website implementing content management and some framework features inc
 [View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
 
 
-## [Cofoundry.Samples.SPASite](https://github.com/cofoundry-cms/Cofoundry.Samples.SPASite)
+### [Cofoundry.Samples.SPASite](https://github.com/cofoundry-cms/Cofoundry.Samples.SPASite)
 
 An example demonstrating how to use Cofoundry to create a SPA (Single Page Application) with WebApi endpoints as well as demonstrating some advanced Cofoundry features.
 
@@ -40,3 +42,17 @@ The application is also separated into two projects demonstrating an example of 
 - Registering services with the DI container
 
 [View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.SPASite)
+
+## Individual Samples
+
+These samples focus on specific areas of functionality in Cofoundry.
+
+### [Cofoundry.Samples.PageModules](https://github.com/cofoundry-cms/Cofoundry.Samples.PageModules)
+
+A bare website showing various examples of how to implement page module types including
+
+- Using data model attributes
+- Querying for data
+- Managing related entities and versions
+
+[View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.PageModules)
