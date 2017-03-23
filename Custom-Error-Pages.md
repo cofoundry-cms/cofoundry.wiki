@@ -67,7 +67,7 @@ This file should be named **Error.cshtml** and can use the `ErrorPageViewModel` 
 
 #### Forbidden (403)
 
-This file should be named **Forbidden.cshtml** and can use the `ErrorPageViewModel` as the model.
+This file should be named **Forbidden.cshtml** and does not have a view model.
 
 ```html
 @inherits CofoundryPage
