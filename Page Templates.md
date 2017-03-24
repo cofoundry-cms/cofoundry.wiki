@@ -4,7 +4,7 @@
 
 ![Page Templates](images/PageTemplates.png)
 
-A page template is a normal razor cshtml file and you can use everything that you would normally use with a normal razor view file such as layout pages, partials and child actions. The main difference is that a template should inherit from a specific base class by including `@inherits CofoundryTemplatePage<PageViewModel>` at the top of the file. This will give you access to the [Cofoundry view helper](Cofoundry-View-Helper) and some template specific features such as the ability to define sections.
+A page template is a normal razor cshtml file and you can use everything that you would normally use with a normal razor view file such as layout pages, partials and child actions. The main difference is that a template should inherit from a specific base class by including `@inherits CofoundryTemplatePage<IPageViewModel>` at the top of the file. This will give you access to the [Cofoundry view helper](Cofoundry-View-Helper) and some template specific features such as the ability to define sections.
 
 #### Template Location
 

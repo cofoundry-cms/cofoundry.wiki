@@ -49,10 +49,10 @@ public class BlogPostDetailsDetailsDisplayModelMapper
 ```
 
 
-For the view we use an enhanced version of a *Page Template*, which must inherit from `CofoundryTemplatePage<CustomEntityDetailsPageViewModel<TDisplayModel>>` in order to give us access to the Cofounrdy template helper and a strongly typed view model.
+For the view we use an enhanced version of a *Page Template*, which must inherit from `CofoundryTemplatePage<ICustomEntityDetailsPageViewModel<TDisplayModel>>` in order to give us access to the Cofounrdy template helper and a strongly typed view model.
 
 ```
-@inherits CofoundryTemplatePage<CustomEntityDetailsPageViewModel<BlogPostDetailsDisplayModel>>
+@inherits CofoundryTemplatePage<ICustomEntityDetailsPageViewModel<BlogPostDetailsDisplayModel>>
 @using Cofoundry.Domain
 
 @{
@@ -85,4 +85,4 @@ For the view we use an enhanced version of a *Page Template*, which must inherit
 
 ## Adding the Page
 
-The template will be automatically registered with Cofoundry when the application is published or restarted. The page can thyen be added to the website in the *Pages* section of the admin panel as you would a regular page, except you will now be able to change the page type to be *Custom Entity Details*.
+The template will be automatically registered with Cofoundry when the application is published or restarted. The page can then be added to the website in the *Pages* section of the admin panel as you would a regular page, except you will now be able to change the page type to be *Custom Entity Details*.

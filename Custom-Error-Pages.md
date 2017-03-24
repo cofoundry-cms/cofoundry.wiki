@@ -7,7 +7,7 @@ Cofoundry lets you customize a handful of different error pages. Each one should
 This file should be named **NotFound.cshtml** and can use the `NotFoundPageViewModel` as the model.
 
 ```html
-@inherits CofoundryPage<NotFoundPageViewModel>
+@inherits CofoundryPage<INotFoundPageViewModel>
 
 <h1>Not Found</h1>
 
@@ -36,13 +36,13 @@ public class ProductController : Controller
         _productRepository = productRepository;
     }
 
-    public ActionResult Details(int id)
+    public async Task<ActionResult> Details(int id)
     {
         var product = _productRepository.GetById(id);
 
         if (product == null)
         {
-            return _notFoundViewHelper.GetView();
+            return await _notFoundViewHelper.GetViewAsync();
         }
 
         return View(product);

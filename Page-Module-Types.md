@@ -19,7 +19,7 @@
 
 Creating a basic page module type is pretty simple, it just requires two files, a data model and a view file. Additional features allow you to customize the display model mapping process and have more control over the model that is sent to the view file.
 
-Cofoundry page module types are created using the same process, so as well as the examples listed here you can [view the code](https://github.com/cofoundry-cms/cofoundry/tree/master/src/Cofoundry.Web/PageModules) and use it as a reference.
+Cofoundry page module types are created using the same process, so as well as the examples listed here you can [view the code](https://github.com/cofoundry-cms/cofoundry/tree/master/src/Cofoundry.Web/PageModules) and use it as a reference, or we also have a [sample project](https://github.com/cofoundry-cms/Cofoundry.Samples.PageModules/) that is filled with page module type examples.
 
 ### Simple Example
 
