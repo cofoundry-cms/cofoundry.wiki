@@ -23,6 +23,7 @@
 - [Data Model Annotations](Data-Model-Annotations)
 - [User Areas](User-Areas)
 - [Rewrite Rules](Rewrite-Rules)
+- [Custom View Model Types](Custom-View-Model-Types)
 
 ## Framework
 
