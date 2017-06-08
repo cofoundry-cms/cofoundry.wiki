@@ -4,7 +4,7 @@ A big part of the next release will be making the transition to ASP.Net Core as 
 
 ## ASP.Net Core Migration Progress
 
-Work on the ASP.Net Core conversion is taking place in the [features/asp-net-core](https://github.com/cofoundry-cms/cofoundry/tree/features/asp-net-core) branch. It's a big job but we're making positive progress and we hope to be able to share a preview release soon.
+Work on the ASP.Net Core conversion is taking place in the [features/asp-net-core](https://github.com/cofoundry-cms/cofoundry/tree/features/asp-net-core) branch. We've posted an update on our blog [here](https://www.cofoundry.org/blog/8/migrating-cofoundry-to-aspnet-core-progress-update) about our progress.
 
 ## Upgrading the admin panel to use Angular 4
 
