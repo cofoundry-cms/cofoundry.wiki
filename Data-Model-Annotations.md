@@ -27,6 +27,8 @@ Cofoundry has a range of built in data annotations that either enhance existing 
 - **Vimeo:** Allows the user to enter a vimeo video url or id and edit the title/description. Designed to be used with properties of type `VimeoVideo`
 - **Color:** Use this to decorate a string field and provide a UI hint to the admin interface to display an html editor field. Toolbar options can be specified in the constructor and the CustomToolbar property can be used to show a completely custom toolbar.
 - **Date:** Use this to decorate a DateTime field and provide a UI hint to the admin interface to display a date picker field
+- **Number:** Use this to decorate a numeric field and provide a UI hint to the admin interface to display an html5 number field. The step property can be used to specify the precision of the number e.g. 2 decimal places
+- **Placeholder:** Use this to provide a UI hint to the admin interface to add a placeholder attribute to an html input field.
 
 #### Special Behaviour Attributes
 
