@@ -66,7 +66,7 @@ For the view we use an enhanced version of a *Page Template*, which must inherit
 
     <div class="blog-lead">
 
-        @(Cofoundry.Template.Section("Lead")
+        @(Cofoundry.Template.CustomEntitySection("Lead")
             .AllowModuleType<RichTextDataModel>()
             .EmptyContentMinHeight(500))
 
