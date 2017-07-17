@@ -4,7 +4,7 @@ A big part of the next release will be making the transition to .Net Core as we 
 
 ## .Net Core Migration Progress
 
-Work on the ASP.Net Core conversion is taking place in the [features/asp-net-core](https://github.com/cofoundry-cms/cofoundry/tree/features/asp-net-core) branch. We've posted an update on our blog [here](https://www.cofoundry.org/blog/8/migrating-cofoundry-to-aspnet-core-progress-update) about our progress.
+Work on the ASP.Net Core conversion is taking place in the [release/0.2.0](https://github.com/cofoundry-cms/cofoundry/tree/release/0.2.0) branch. We've posted an update on our blog [here](https://www.cofoundry.org/blog/8/migrating-cofoundry-to-aspnet-core-progress-update) about our progress.
 
 In addition we've made excellent progress with getting Cofoundry running on .Net Core which we've managed to get running on both mac and linux. Expect some news on this soon.
 
