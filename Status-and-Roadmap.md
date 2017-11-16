@@ -4,10 +4,6 @@ A big part of the next release will be making the transition to .Net Core as we 
 
 ## .Net Core Migration Progress
 
-Work on the ASP.Net Core conversion is taking place in the [release/0.2.0](https://github.com/cofoundry-cms/cofoundry/tree/release/0.2.0) branch. We've posted an update on our blog [here](https://www.cofoundry.org/blog/8/migrating-cofoundry-to-aspnet-core-progress-update) about our progress.
+Pre-release packages and sample projects are now available for Cofoundry running on .net core, find out more by reading [this blog post](https://www.cofoundry.org/blog/10/cofoundry-on-net-core-02-pre-release-packages-and-sample-projects-now-available).
 
-In addition we've made excellent progress with getting Cofoundry running on .Net Core which we've managed to get running on both mac and linux. Expect some news on this soon.
-
-## Upgrading the admin panel to use Angular 4
-
-Over last few months we've also been looking at upgrading the technology used in the admin panel to improve the developer experience when creating custom functionality and to give us a more modern technology baseline to start from. We've looked at a couple of technology options but we're currently focusing on Angular 4. We'll have more to share here once we have a firmer idea on the feasibility of this. Please do get in touch if you want to contribute any opinion on this feature.
+Work on the ASP.Net Core conversion is taking place in the [release/0.2.0](https://github.com/cofoundry-cms/cofoundry/tree/release/0.2.0) branch and issues are tracked in the [0.2 (netcore) milestone](https://github.com/cofoundry-cms/cofoundry/milestone/6)
