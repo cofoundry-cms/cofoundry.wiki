@@ -15,12 +15,12 @@ Here is an example `IRouteRegistration` class:
 ```csharp
 public class RouteRegistration : IRouteRegistration
 {
-    public void RegisterRoutes(RouteCollection routes)
+    public void RegisterRoutes(IRouteBuilder routeBuilder)
     {
-        routes.MapRoute(
-            name: "Default",
-            url: "{controller}/{action}/{id}",
-            defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
+        routeBuilder.MapRoute(
+            "Default", 
+            "{controller}/{action}/{id?}",
+            new { controller = "Home", action = "Index" }
         );
     }
 }
@@ -30,4 +30,4 @@ You can have multiple registration classes (in advanced scenarios you may wish t
 
 ## Attribute Routing
 
-MVC and WebApi attribute routing is supported and this is set up for you during the startup process, so if you prefer to use attribute routing then just use that as normal.
+MVC attribute routing is supported so if you prefer to use attribute routing then just use that as you normal would.

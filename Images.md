@@ -2,15 +2,11 @@
 
 The admin panel has a whole section devoted to managing images where users can add, update and delete images assets from a central place.
 
-We plan to enhance the image library soon with multi-image upload and an in-context upload for adding images directly into fields without having to first visit the image library.
-
 ## Supporting Image Resizing
 
 Although we have image resizing APIs in Cofoundry, this is only supported with the use of a plugin. Server side image processing is a tricky area and the plugin you choose might depend on your platform or the way you want to scale.
 
-Currently the only image resizing plugin available is [Cofoundry.Plugins.ImageResizing.ImageResizer](https://github.com/cofoundry-cms/Cofoundry.Plugins.ImageResizing.ImageResizer), which you can add via [NuGet](https://www.nuget.org/packages/Cofoundry.Plugins.ImageResizing.ImageResizer/).
-
-It's not tricky to implement your own resizer plugin and we'd suggest you take a look at the source for [Cofoundry.Plugins.ImageResizing.ImageResizer](https://github.com/cofoundry-cms/Cofoundry.Plugins.ImageResizing.ImageResizer) if you're interested in doing this.
+Currently the only image resizing plugin available is [Cofoundry.Plugins.Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp), which you can add via [NuGet](https://www.nuget.org/packages/Cofoundry.Plugins.Imaging.ImageSharp/).
 
 ## Generating Image Urls
 
@@ -19,7 +15,9 @@ It's not tricky to implement your own resizer plugin and we'd suggest you take a
 The [Cofoundry View Helper](Cofoundry-View-Helper) is the best way to access this:
 
 ```
-@inherits CofoundryPageModule<MyContentDisplayModel>
+@model MyContentDisplayModel
+@inject ICofoundryPageHelper<MyContentDisplayModel> Cofoundry
+
 @using Cofoundry.Web
 
 /* From a model */
@@ -43,6 +41,8 @@ Warning: Generating a url from just an image asset id involves getting more info
 You can request `IImageAssetRouteLibrary` from the DI container and use this to generate urls. It is the same api used by the Cofoundry View Helper above.
 
 ```csharp
+using Cofoundry.Domain;
+
 public class ImageExample
 {
     private IImageAssetRouteLibrary _imageAssetRouteLibrary;
@@ -67,6 +67,8 @@ public class ImageExample
 The simplest way to get image data is by resolving an instance of `IImageAssetRepository` from the DI container.
 
 ```csharp
+using Cofoundry.Domain;
+
 public class ImageExample
 {
     private IImageAssetRouteLibrary _imageAssetRouteLibrary;

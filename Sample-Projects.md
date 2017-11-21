@@ -7,17 +7,16 @@ The complete sample sites are the best way to get a feel for how a Cofoundry sit
 A simple website implementing content management and some framework features including:
 
 - Startup registration
-- Page Templates
-- Custom Page Modules
+- Page templates
+- Custom page block types
 - Image content
 - Two custom entities - blog post and category
 - Querying and display a list of blog posts
 - A blog post custom entity details page
 - A simple contact form
-- Email notifications & Email Templating
-- Bundling Registration
+- Email notifications & email templating
 - Custom error pages
-- Configuration Settings
+- Configuration settings
 
 [View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.SimpleSite)
 
@@ -29,14 +28,14 @@ An example demonstrating how to use Cofoundry to create a SPA (Single Page Appli
 The application is also separated into two projects demonstrating an example of how you might structure your domain layer to keep this layer separate from your web layer.
 
 - Startup registration
-- Route Registration
+- Route registration
 - Web Api and use of `IApiResponseHelper`
 - Structuring commands and queries using CQS 
 - Multiple related custom entities - Cats, Breeds and Features
 - A member area with a sign-up and login process
-- Using an Entity Framework DbContext to represent custom database tables
+- Using an entity framework DbContext to represent custom database tables
 - Executing stored procedures using `IEntityFrameworkSqlExecutor`
-- Integrating custom entity data with Entity Framework data access
+- Integrating custom entity data with entity framework data access
 - Using the auto-updater to run sql scripts
 - Email notifications & Email Templating
 - Registering services with the DI container
@@ -47,7 +46,7 @@ The application is also separated into two projects demonstrating an example of 
 
 These samples focus on specific areas of functionality in Cofoundry.
 
-### [Cofoundry.Samples.PageModules](https://github.com/cofoundry-cms/Cofoundry.Samples.PageModules)
+### [Cofoundry.Samples.PageBlockTypes](https://github.com/cofoundry-cms/Cofoundry.Samples.PageBlockTypes)
 
 A bare website showing various examples of how to implement page module types including
 
@@ -55,4 +54,4 @@ A bare website showing various examples of how to implement page module types in
 - Querying for data
 - Managing related entities and versions
 
-[View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.PageModules)
+[View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.PageBlockTypes)

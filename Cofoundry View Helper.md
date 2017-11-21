@@ -1,19 +1,21 @@
-﻿Rather than piggyback on to the Asp.Net HtmlHelpr, Cofoundry has it's own razor view helper that you can use to access Cofoundry features from any view that inherits from `CofoundryPage` or `CofoundryPage<TModel>`. This keeps Cofoundry functionality from conflicting with other libraries. 
+﻿Cofoundry has it's own razor view helper that you can use to access Cofoundry features from any view that injects `ICofoundryHelper` or `ICofoundryHelper<TModel>`.
 
-The helper is available by using `@Cofoundry`, for example:
+When injecting the helper we recommend aliasing it as `Cofoundry`, for example:
 
 ```
-@inherits CofoundryPage<MyTestViewModel>
 @using Cofoundry.Domain
+
+@model MyTestViewModel
+@inject ICofoundryHelper<MyTestViewModel> Cofoundry
+
 
 <div>
     <img src="@Cofoundry.Routing.ImageAsset(Model.HeaderImageAsset, 400, 300)">
 </div>
 
-@if (Cofoundry.CurrentUser.IsLoggedIn)
-{
-    <h2>Welcome @Cofoundry.CurrentUser.User.FirstName</h2>
-}
+<div>
+     @Cofoundry.Sanitizer.Sanitize("<h1>My Heading</h1><script>alert('uh oh')</script>")
+</div>
 
 ```
 

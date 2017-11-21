@@ -5,7 +5,7 @@
 - Data is versioned using the same draft/publish system as Pages
 - A section in the admin panel is created for each custom entity which allows you to search, view and manage them.
 - There are built in editors for all the core data types (strings, ints, images, image collections, custom entity collections). Editor behavior is controlled via data attributes, and you can make you own if you need to support a custom editor specific to your application.
-- Like pages, Custom entities can be partitioned by locale and the title/url slug can be forced to be unique as a configuration option.
+- Like pages, custom entities can be partitioned by locale and the title/url slug can be forced to be unique as a configuration option.
 - Special page types can be set up to dynamically generate a page-per-custom entity (e.g. a blog page). This allows custom entity data to be edited in the same visual way that you would edit the data regions in a page.
 - Lifecycle events are integrated with the `IMessageAggregator` framework so they can be subscribed to (e.g. Add/Update/Delete/Publish)
 - [Permission sets](Permissions) are automatically generated for each custom entity which you can manage through the *Roles* interface.
@@ -25,7 +25,7 @@ Custom entities are great for many typical scenarios and have a great deal of fl
 
 The data model class will allow us to define any additional properties we want to include in our custom entity beyond the standard properties (*CustomEntityId*, *Title*, *UrlSlug*)
 
-1. Create a class that implements `ICustomEntityVersionDataModel`. You should use the naming convention *{MyEntity}DataModel*.
+1. Create a class that implements `ICustomEntityDataModel`. You should use the naming convention *{MyEntity}DataModel*.
 2. Add any properties you need to store.
 3. Add validation attributes
 4. Add UI MetaData attributes, see a list of options [here](Data-Model-Annotations).
@@ -36,7 +36,7 @@ Example
 using Cofoundry.Domain;
 using System.ComponentModel.DataAnnotations;
 
-public class CatDataModel : ICustomEntityVersionDataModel
+public class CatDataModel : ICustomEntityDataModel
 {
     [Display(Description = "A short description to describe the cat")]
     public string Description { get; set; }
@@ -167,9 +167,9 @@ Implement this interface to define custom terminology to use in the UI for a cus
 
 Custom entity data can be used in a number of different ways:
 
-- **Repository Access:** `ICustomEntityRepository` gives you a wide range of data access apis that you can use in any way you choose
-- **Page Modules:** 
-- **Custom Entity Details Page:** To dynamically create a details page for every custom entity (e.g. a blog article or product details page) follow the guidance [here](Creating-a-Custom-Entity-Details-Page).
+- **Repository Access:** `ICustomEntityRepository` gives you a wide range of data access apis that you can use in any way you choose.
+- **Page Blocks:** When creating data models for page block types, you can use the `[CustomEntity]`, `[CustomEntityCollection]` or `[CustomEntityMultiTypeCollection]` data annotations to create data fields that link to custom entities.
+- **Custom Entity Pages:** To dynamically create a details page for every custom entity (e.g. a blog article or product details page) follow the guidance [here](Creating-a-Custom-Entity-Page).
 
 ## What's Happening Under The Hood
 
