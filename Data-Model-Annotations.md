@@ -1,4 +1,4 @@
-﻿There are a few places in Cofoundry that auto-generate data entry forms from annotated POCO data models, such as [Page Module Types](Page Module Types) and [Custom Entities](Custom-Entities).  
+﻿There are a few places in Cofoundry that auto-generate data entry forms from annotated POCO data models, such as [Page Block Types](Page-Block-Types) and [Custom Entities](Custom-Entities).  
 
 ## Primitive Types
 
@@ -32,8 +32,8 @@ Cofoundry has a range of built in data annotations that either enhance existing 
 
 #### Special Behaviour Attributes
 
-- **EntityDependency:** This can be used to decorate an integer id property that links to another entity. The entity must have a definition that implements IDependableEntityDefinition. Defining relations allow the system to detect and prevent entities used in required fields from being removed.
-- **EntityDependencyCollection:** This can be used to decorate an integer id array property that links to a set of entities. The entity must have a definition that implements IDependableEntityDefinition. Defining relations allow the system to detect and prevent entities used in required fields from being removed.
+- **EntityDependency:** This can be used to decorate an integer id property that links to another entity. The entity must have a definition that implements `IDependableEntityDefinition`. Defining relations allow the system to detect and prevent entities used in required fields from being removed.
+- **EntityDependencyCollection:** This can be used to decorate an integer id array property that links to a set of entities. The entity must have a definition that implements `IDependableEntityDefinition`. Defining relations allow the system to detect and prevent entities used in required fields from being removed.
 - **CustomEntityRouteData:** Use this to mark up a property in a custom entity data model, this property will be extracted and added to the cached `CustomEntityRoute` object and therefore make the property available for routing operations without having to re-query the db. E.g. for a blog post custom entity you could mark up a category Id and then use this in an `ICustomEntityRoutingRule` to create a /category/blog-post url route
 
 ## Creating Your Own Attributes

@@ -15,16 +15,16 @@ Currently the only image resizing plugin available is [Cofoundry.Plugins.Imaging
 The [Cofoundry View Helper](Cofoundry-View-Helper) is the best way to access this:
 
 ```
-@model MyContentDisplayModel
-@inject ICofoundryPageHelper<MyContentDisplayModel> Cofoundry
-
 @using Cofoundry.Web
+
+@model MyContentDisplayModel
+@inject ICofoundryHelper<MyContentDisplayModel> Cofoundry
 
 /* From a model */
 <img src="@Cofoundry.Routing.ImageAsset(Model.ThumbnailImageAsset)">
 
 /* From an id (see warning below) */
-<img src="@Cofoundry.Routing.ImageAsset(3)">
+<img src="@await Cofoundry.Routing.ImageAssetAsync(3)">
 
 /* Simple Resizing */
 <img src="@Cofoundry.Routing.ImageAsset(Model.ThumbnailImageAsset, 200, 200)">

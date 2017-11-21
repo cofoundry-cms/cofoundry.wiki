@@ -12,6 +12,8 @@ The locale system only comes into play when you have more than one active locale
 
 #### Locale Routing
 
+**This relates to a previous version of Cofoundry. See [issue 43 for more info](https://github.com/cofoundry-cms/cofoundry/issues/43)**
+
 To route to a page with a specific locale, use the format '/{IETFLanguageTag}/{page-route}', e.g. '/en-CA/about'. 
 
 If you're using the dynamic page system then the thread culture will automatically be set (using `ICultureContextService`). If you're using your own routing you'll have to set this manually (see `PagesController` for how we do this).

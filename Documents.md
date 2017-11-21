@@ -11,14 +11,16 @@ The admin panel has a whole section devoted to managing documents where users ca
 The [Cofoundry View Helper](Cofoundry-View-Helper) is the best way to access this:
 
 ```
-@inherits CofoundryPageModule<MyContentDisplayModel>
 @using Cofoundry.Web
+
+@model MyContentDisplayModel
+@inject ICofoundryHelper<MyContentDisplayModel> Cofoundry
 
 /* From a model */
 <img src="@Cofoundry.Routing.DocumentAsset(Model.MyDocumentAsset)">
 
 /* From an id (see warning below) */
-<img src="@Cofoundry.Routing.DocumentAsset(3)">
+<img src="@await Cofoundry.Routing.DocumentAssetAsync(3)">
 ```
 
 Warning: Generating a url from just a document asset id involves getting more information about the document from the database. It is recommended that you try to include the full `DocumentAssetRenderDetails` object in your view model to take advantage of batch requests and async methods.

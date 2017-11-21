@@ -1,4 +1,4 @@
-﻿By default the stock Cofoundry pages will use your default master page to render in, but usually you'll have your own custom styles and you'll want to do more customization. 
+﻿By default the stock Cofoundry pages will use your default layout page to render in, but usually you'll have your own custom styles and you'll want to do more customization. 
 
 Cofoundry lets you customize a handful of different error pages. Each one should be placed in your 'Views/Shared' folder, where it will be picked up by Cofoundry.
 
@@ -7,7 +7,7 @@ Cofoundry lets you customize a handful of different error pages. Each one should
 This file should be named **NotFound.cshtml** and can use the `NotFoundPageViewModel` as the model.
 
 ```html
-@inherits CofoundryPage<INotFoundPageViewModel>
+@model INotFoundPageViewModel
 
 <h1>Not Found</h1>
 
@@ -55,12 +55,12 @@ public class ProductController : Controller
 This file should be named **Error.cshtml** and can use the `ErrorPageViewModel` as the model.
 
 ```html
-@inherits CofoundryPage<ErrorPageViewModel>
+@model ErrorPageViewModel
 
 <h1>Error!</h1>
 
 <p>
-    There has been an error! Sorry about that...
+    There has been an error! Sorry about that…
 </p>
 
 ```
@@ -70,8 +70,6 @@ This file should be named **Error.cshtml** and can use the `ErrorPageViewModel` 
 This file should be named **Forbidden.cshtml** and does not have a view model.
 
 ```html
-@inherits CofoundryPage
-
 <h1>Access denied</h1>
 
 <p>
