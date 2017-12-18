@@ -14,9 +14,9 @@ The inspiration is taken from [this post](https://www.cuttingedge.it/blogs/steve
 
 To define a query, just create a class that inherits from `IQuery<TResult>`. This class should define the parameters of your query - this might be a complex set of filters but more likely it may just contain an id field or even no parameters at all. By convention we add a 'Query' postfix so that a query might be called `GetAnimalByIdQuery` or `GetAnimalsByCountryQuery`.
 
-To execute a query you'll need a handler associated with it that implements `IQueryHandler<TQuery, TQueryHandler`. Handlers are automatically injected with dependencies so you should use constructor injection to get hold of a DbContext or other services. 
+To execute a query you'll need a handler associated with it that implements `IAsyncQueryHandler<TQuery, TQueryHandler`. Handlers are automatically injected with dependencies so you should use constructor injection to get hold of a DbContext or other services. 
 
-The `Execute` method gets an instance of `IExecutionContext` which you can use to get the `DateTime` of execution and information about the user performing the query.
+The `ExecuteAsync` method gets an instance of `IExecutionContext` which you can use to get the UTC `DateTime` of execution and information about the user performing the query.
 
 Example:
 
@@ -37,7 +37,7 @@ public class GetAnimalSummaryByIdQuery
 }
 
 public class GetAnimalSummaryByIdQueryHandler 
-    : IQueryHandler<GetAnimalSummaryByIdQuery, AnimalSummary>
+    : IAsyncQueryHandler<GetAnimalSummaryByIdQuery, AnimalSummary>
 {
     private readonly MyDbContext _dbContext;
 
@@ -46,12 +46,12 @@ public class GetAnimalSummaryByIdQueryHandler
         _dbContext = dbContext;
     }
 
-    public AnimalSummary Execute(GetAnimalSummaryByIdQuery query, IExecutionContext executionContext)
+    public async Task<AnimalSummary> ExecuteAsync(GetAnimalSummaryByIdQuery query, IExecutionContext executionContext)
     {
-        var result = _dbContext
+        var result = await _dbContext
             .AsNoTracking()
             .Animals
-            .SingleOrDefault(a => a.AnimalId == query.AnimalId);
+            .SingleOrDefaultAsync(a => a.AnimalId == query.AnimalId);
 
         return result;
     }
@@ -66,20 +66,20 @@ Queries are read only and should never cause changes to be made to the data stor
 
 ## Execution
 
-You can execute queries using an instance of `IQueryExecutor`  using `queryExecutor.Execute(query)`, this will automatically lookup the handler and run it, providing the contextual information needed to run the query.
+You can execute queries using an instance of `IQueryExecutor`  using `queryExecutor.ExecuteAsync(query)`, this will automatically lookup the handler and run it, providing the contextual information needed to run the query.
 
 ## Query Helpers
 
 Because we're quite often creating certain types of query (e.g. get all of this, or get that by id), there's a few extension methods on `IQueryExecutor` that help reduce the amount of code you have to write by using a generic query - all you have to do is write the query handler using the generic query:
 
-- **GetAll** `GetAllQuery<TEntity>`
-- **Get** `GetQuery<TEntity>`
-- **GetById** `GetByIdQuery<TEntity>` or `GetByStringQuery<TEntity>`
-- **GetByIdRange** `GetByIdRangeQuery<TEntity>` or `GetByStringRangeQuery<TEntity>`
+- **GetAllAsync** `GetAllQuery<TEntity>`
+- **GetAsync** `GetQuery<TEntity>`
+- **GetByIdAsync** `GetByIdQuery<TEntity>` or `GetByStringQuery<TEntity>`
+- **GetByIdRangeAsync** `GetByIdRangeQuery<TEntity>` or `GetByStringRangeQuery<TEntity>`
 
 ## Commands
 
-Commands work in a similar way to queries, first we define a class that implements `ICommand` and then a handler that implements `ICommandHandler`. Similarly we have an executor for commands called `ICommandExecutor`. 
+Commands work in a similar way to queries, first we define a class that implements `ICommand` and then a handler that implements `IAsyncCommandHandler`. Similarly we have an executor for commands called `ICommandExecutor`. 
 
 Commands should never return data, which would break the CQS principle. If you need data after a command has been executed, make another query. We have one exception to the rule which is you may return an id when a new entity is created - you can then use this id to perform a query to get any additional data you might want. When returning an output value, create a property on the command named with the prefix *Output* e.g. *OutputUserId* and give it an `[OutputValue]` attribute, which will ensure the value has been set by the command handler.
 
@@ -98,7 +98,7 @@ public class AddAnimalCommand : ICommand
     public int OutputAnimalId { get; set; }
 }
 
-public class AddAnimalCommandHandler : ICommandHandler<AddAnimalCommand>
+public class AddAnimalCommandHandler : IAsyncCommandHandler<AddAnimalCommand>
 {
     private readonly MyDbContext _dbContext;
 
@@ -107,13 +107,13 @@ public class AddAnimalCommandHandler : ICommandHandler<AddAnimalCommand>
         _dbContext = dbContext;
     }
 
-    public void Execute(AddAnimalCommand command, IExecutionContext executionContext)
+    public async Task ExecuteAsync(AddAnimalCommand command, IExecutionContext executionContext)
     {
         var animal = new Animal();
         animal.Name = command.Name;
 
         _dbContext.Animals.Add(animal);
-        _dbContext.SaveChanges();
+        await _dbContext.SaveChangesAsync();
 
         // Set Ouput
         command.OutputAnimalId = animal.AnimalId;
@@ -123,13 +123,9 @@ public class AddAnimalCommandHandler : ICommandHandler<AddAnimalCommand>
 
 ## ILoggableCommand
 
-You can get an audit trail of commands executed by making your commands inherit from `ICommandLoggable`. This will happen automatically but do beware of logging sensitive data such as passwords - you can exclude these by adding `JsonIgnore` and `XmlIgnore` attributes to any properties you want excluded.
+You can get an audit trail of commands executed by making your commands inherit from `ILoggableCommand`. This will happen automatically but do beware of logging sensitive data such as passwords - you can exclude these by adding `JsonIgnore` and `IgnoreDataMember` attributes to any properties you want excluded.
 
-The base implementation of `ICommandLogService` simply logs the event using `Debug.WriteLine`, but you can implement your own service or add a plugin to enhance this feature.
-
-## Async
-
-There are async versions of `IAsyncQueryHandler` and `IAsyncCommandHandler`. Implement these to perform async queries. Many Cofoundry command and queries implement the async versions exclusively since most environments are now starting support async fully.
+The base implementation of `ICommandLogService` simply logs the event using the built in [.NET logger](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/), but you can implement your own service or add a plugin to enhance this feature.
 
 ## Validation
 
@@ -137,7 +133,7 @@ Query and Command object are validated before execution using `IModelValidationS
 
 Any properties that fail validation will cause a `ValidationException` to be thrown. This might not seem optimal, but this is really a last line of defense and any validation errors at this stage are considered exceptional. This kind of validation should be enforced further up the calling chain without relying on exceptions, either in the UI layer or in the application layer; `IModelValidationService` provides mechanisms for getting validation errors that helps you do this as do the Cofoundry MVC and WebApi helpers.
 
-For validation that requires a database check e.g. 'uniqueness', this can be done inside the handler execute method. If validation fails throw a `ValidationException`, `PropertyValidationException` or `UniqueConstraintViolationException`that can be handled appropriately by the caller.
+For validation that requires a database check e.g. 'uniqueness', this can be done inside the handler execute method. If validation fails throw a `ValidationException`, `PropertyValidationException` or `UniqueConstraintViolationException` that can be handled appropriately by the caller.
 
 ## Permissions
 

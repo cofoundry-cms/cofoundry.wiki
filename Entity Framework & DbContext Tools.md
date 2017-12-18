@@ -1,4 +1,4 @@
-﻿Cofoundry uses Entity Framework Code First as its ORM strategy. You are free to use other tools and methodologies for your data access but using EF will allow you to re-use some of the existing Cofoundry features.
+﻿Cofoundry uses Entity Framework Core as its ORM strategy. You are free to use other tools and methodologies for your data access but using EF will allow you to re-use some of the existing Cofoundry features.
 
 
 ## DbContext Tools
@@ -8,39 +8,36 @@ There are a handful of ways to create a DbContext in EF, but our approach is to 
 ```csharp
 using Cofoundry.Core;
 using Cofoundry.Domain.Data;
-using System.Data.Entity;
+using Microsoft.EntityFrameworkCore;
 
-public partial class MySiteDbContext : DbContext
+public class MySiteDbContext : DbContext
 {
-    static MySiteDbContext()
+    private readonly DatabaseSettings _databaseSettings;
+
+    public MySiteDbContext(DatabaseSettings databaseSettings)
     {
-        Database.SetInitializer<MySiteDbContext>(null);
+        _databaseSettings = databaseSettings;
     }
 
-    public MySiteDbContext()
-        : base(DbConstants.ConnectionStringName)
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        DbContextConfigurationHelper.SetDefaults(this);
+        optionsBuilder.UseSqlServer(_databaseSettings.ConnectionString);
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder
+            .UseDefaultConfig()
+            .ApplyConfiguration(new CatMap())
+            .ApplyConfiguration(new DogMap());
     }
 
     public DbSet<Cat> Cats { get; set; }
     public DbSet<Dog> Dogs { get; set; }
-        
-    protected override void OnModelCreating(DbModelBuilder modelBuilder)
-    {
-        modelBuilder
-            .UseDefaultConfig()
-            .Map(new CatMap())
-            .Map(new DogMap());
-    }
 }
 ```
 
 See the [SPASite Sample](https://github.com/cofoundry-cms/Cofoundry.Samples.SPASite) for an example of this.
-
-#### DB Context
-
-- `DbContextConfigurationHelper.SetDefaults(dbContext)`: Adds a console logger and disables lazy loading (to prevent accidental [n+1 queries](https://secure.phabricator.com/book/phabcontrib/article/n_plus_one/))
 
 #### Constants
 
@@ -50,37 +47,48 @@ See the [SPASite Sample](https://github.com/cofoundry-cms/Cofoundry.Samples.SPAS
 
 #### Mapping
 
- - `dbModelBuilder.UseDefaultConfig()`: Shortcut that sets the default schema to 'app' and removes the `PluralizingTableNameConvention`.
- - `dbModelBuilder.Map`: A shortcut to `dbModelBuilder.Configurations.Add(mapper)` that allows method chaining.
+ - `modelBuilder.UseDefaultConfig()`: Shortcut that sets the default schema to 'app' and removes the `PluralizingTableNameConvention`.
 
 #### CMS Data Class Mapping
 
-You can mix classes from the Cofoundry DbContext into your own DbContext if you want to link to entities like Images, Users or Pages. To pull in the mappings you can use `dbModelBuilder.MapCofoundryContent()` in the `OnModelCreating` override.
+You can mix classes from the Cofoundry DbContext into your own DbContext if you want to link to entities like Images, Users or Pages. To pull in the mappings you can use `modelBuilder.MapCofoundryContent()` in the `OnModelCreating` override.
 
 
 ## Executing Stored Procedures & Raw Sql 
 
-`IEntityFrameworkSqlExecutor` helps you to execute raw SQL statements against an EF DataContext, including methods for executing table queries, scalar queries, commands and commands with an output parameter.
+`IEntityFrameworkSqlExecutor` helps you to execute raw SQL statements against an EF DbContext, including methods for executing table queries, scalar queries, commands and commands with an output parameter.
 
 ```csharp
-public class SetCatFavoriteCommandHandler : IAsyncCommandHandler<SetCatFavoriteCommand>
+using Cofoundry.Core.EntityFramework;
+using Cofoundry.Domain;
+using Cofoundry.Domain.CQS;
+using System.Data.SqlClient;
+using System.Threading.Tasks;
+
+public class SetCatFavoriteCommandHandler 
+    : IAsyncCommandHandler<SetCatFavoriteCommand>
+    , ILoggedInPermissionCheckHandler
 {
     private readonly IEntityFrameworkSqlExecutor _entityFrameworkSqlExecutor;
-
+    private readonly CofoundryDbContext _dbContext;
+    
     public SetCatFavoriteCommandHandler(
-        IEntityFrameworkSqlExecutor entityFrameworkSqlExecutor
+        IEntityFrameworkSqlExecutor entityFrameworkSqlExecutor,
+        CofoundryDbContext dbContext
         )
     {
         _entityFrameworkSqlExecutor = entityFrameworkSqlExecutor;
+        _dbContext = dbContext;
     }
 
     public Task ExecuteAsync(SetCatFavoriteCommand command, IExecutionContext executionContext)
     {
         return _entityFrameworkSqlExecutor
-            .ExecuteCommandAsync("app.Cat_SetFavorite",
+            .ExecuteCommandAsync(_dbContext, 
+                "app.Cat_SetFavorite",
                 new SqlParameter("@CatId", command.CatId),
                 new SqlParameter("@UserId", executionContext.UserContext.UserId),
-                new SqlParameter("@IsLiked", command.IsLiked),
+                new SqlParameter("@IsLiked", command.IsFavorite),
                 new SqlParameter("@CreateDate", executionContext.ExecutionDate)
                 );
     }
@@ -122,8 +130,5 @@ public class AddBlogPostHandler
     }
 }
 ```
-
-Why not use `TransactionScope`? There are issues with using TransactionScope and 
-EF async (invoking MSDTS) and also it is not currently supported in .Net Core.
 
 

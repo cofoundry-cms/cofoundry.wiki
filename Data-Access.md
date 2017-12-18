@@ -17,8 +17,8 @@ The one drawback of using a CQS framework is discoverability. To remedy this we'
 - `IDocumentAssetRepository`
 - `ICustomEntityRepository`
 - `IPageRepository`
-- `IPageModuleTypeRepository`
-- `IWebDirectoryRepository`
+- `IPageBlockTypeRepository`
+- `IPageDirectoryRepository`
 - `IUserRepository`
 - `IRoleRepository`
 - `IRewriteRuleRepository`

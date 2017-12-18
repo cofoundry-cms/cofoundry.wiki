@@ -1,5 +1,4 @@
-﻿
-## Getting Started
+﻿## Getting Started
 
 - [Overview](Overview)
 - [Sample Projects](Sample-Projects)
@@ -40,9 +39,6 @@
 - [Message Aggregator](Message-Aggregator)
 - [Caching](Caching)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
-- [Bundling & Minification](Bundling-&-Minification)
-- [AutoMapper](AutoMapper)
-
 
 ## Extensibility
 
@@ -53,8 +49,9 @@
 
 - [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
 - [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
-- [ImageResizing.ImageResizer](https://github.com/cofoundry-cms/Cofoundry.Plugins.ImageResizing.ImageResizer)
-- [QueuedMail](https://github.com/cofoundry-cms/Cofoundry.Plugins.QueuedMail)
+- [Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp)
+- [Mail.MailKit](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.MailKit)
+- [Mail.SendGrid](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.SendGrid)
 - [SiteMap](https://github.com/cofoundry-cms/Cofoundry.Plugins.SiteMap)
 - [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
 

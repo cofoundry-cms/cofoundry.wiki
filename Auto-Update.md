@@ -26,10 +26,7 @@ public class UpdatePackageFactory : BaseDbOnlyUpdatePackageFactory
     /// The module identifier should be unique to this installation
     /// and usually indicates the application or plugin being updated
     /// </summary>
-    public override string ModuleIdentifier
-    {
-        get { return "SPASite"; }
-    }
+    public override string ModuleIdentifier => "SPASite";
 
     /// <summary>
     /// Here we can any modules that this installation is dependent
@@ -130,7 +127,7 @@ public class CofoundryUpdatePackageFactory : IUpdatePackageFactory
 
 Update Commands can do anything you want them to, just implement one and add it to the *Commands* collection of your package. The library contains some command implementations already like `CreateDirectoriesUpdateCommand` which you can take advantage of or take a look at to see how they are implemented.
 
-**NB** Every command that is run will be logged and will increment the version number but it's up to you to determine what commands get run when. You can do this by using the versionHistory property of the `Create` method:
+**NB** Every command that is run will be logged and will increment the version number but it's up to you to determine what commands get run when. You can do this by using the `versionHistory` property of the `Create` method:
 
 ```csharp
 public IEnumerable<UpdatePackage> Create(IEnumerable<ModuleVersion> versionHistory)

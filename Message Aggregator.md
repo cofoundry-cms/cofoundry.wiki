@@ -26,7 +26,7 @@ public class BlogPostDeletedMessageHandler : IMessageHandler<CustomEntityDeleted
 
     public async Task HandleAsync(CustomEntityDeletedMessage message)
     {
-        if (message.CustomEntityDefinitionCode == BlogPostModuleDefinition.DefinitionCode)
+        if (message.CustomEntityDefinitionCode == BlogPostCustomEntityDefinition.DefinitionCode)
         {
             await _exampleSearchIndexRepository.DeleteAsync(message.CustomEntityId);
         }

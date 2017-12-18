@@ -1,7 +1,7 @@
 ﻿Sometimes you may want to customize the data sent to your views by the dynamic page system. There are three types of view models Cofoundry uses for dynamic views:
 
-- **IPageViewModel:** Used for all dynamic pages with a couple of exceptions (see below). The base type is `PageViewModel`.
-- **ICustomEntityDetailsPageViewModel<TDisplayModel>:** Generic view model type used for [custom entity details pages](https://github.com/cofoundry-cms/cofoundry/wiki/Custom-Entity-Details-Pages). Base type is `CustomEntityDetailsPageViewModel<TDisplayModel>`.
+- **IPageViewModel:** Used for most dynamic pages. The base type is `PageViewModel`.
+- **ICustomEntityPageViewModel<TDisplayModel>:** Generic view model type used for [custom entity pages](https://github.com/cofoundry-cms/cofoundry/wiki/Custom-Entity-Pages). Base type is `CustomEntityPageViewModel<TDisplayModel>`.
 - **INotFoundPageViewModel:** A simple model used for the 404 template. 
 
 To use a different model you will first need to create a class that implements one of the three view model interfaces or extend one the base classes.
@@ -40,7 +40,7 @@ public class ExamplePageViewModelFactory : IPageViewModelFactory
         return new ExamplePageViewModel();
     }
     
-    public ICustomEntityDetailsPageViewModel<TDisplayModel> CreateCustomEntityDetailsPageViewModel<TDisplayModel>() where TDisplayModel : ICustomEntityDetailsDisplayViewModel
+    public ICustomEntityPageViewModel<TDisplayModel> CreateCustomEntityPageViewModel<TDisplayModel>() where TDisplayModel : ICustomEntityPageDisplayModel
     {
         return new ExampleCustomEntityPageViewModel<TDisplayModel>();
     }
@@ -80,6 +80,7 @@ Here we're demonstrating implementing the `IPageViewModelBuilder` fully, but as 
 
 ```csharp
 using Cofoundry.Web;
+using Cofoundry.Domain;
 
 public class ExamplePageViewModelBuilder : IPageViewModelBuilder
 {
@@ -104,7 +105,7 @@ public class ExamplePageViewModelBuilder : IPageViewModelBuilder
         var viewModel = new ExamplePageViewModel();
 
         // Do the base mapping
-        _pageViewModelMapper.MapPageViewModel(viewModel, mappingParameters);
+        await _pageViewModelMapper.MapPageViewModelAsync(viewModel, mappingParameters);
 
         // TODO: insert your custom custom mapping
         viewModel.ExampleMessage = "I have a cunning plan.";
@@ -113,15 +114,15 @@ public class ExamplePageViewModelBuilder : IPageViewModelBuilder
         return Task.FromResult<IPageViewModel>(viewModel);
     }
 
-    public async Task<ICustomEntityDetailsPageViewModel<TDisplayModel>> BuildCustomEntityModelAsync<TDisplayModel>(
-        CustomEntityDetailsPageViewModelBuilderParameters mappingParameters
-        ) where TDisplayModel : ICustomEntityDetailsDisplayViewModel
+    public async Task<ICustomEntityPageViewModel<TDisplayModel>> BuildCustomEntityPageViewModelAsync<TDisplayModel>(
+        CustomEntityPageViewModelBuilderParameters mappingParameters
+        ) where TDisplayModel : ICustomEntityPageDisplayModel
     {
         // Create the custom view model instance
         var viewModel = new ExampleCustomEntityPageViewModel<TDisplayModel>();
 
         // Do the base mapping
-        _pageViewModelMapper.MapCustomEntityViewModel(viewModel, mappingParameters);
+        await _pageViewModelMapper.MapCustomEntityViewModelAsync(viewModel, mappingParameters);
 
         // Example of calling an async custom mapping function
         await ExampleCustomMappingAsync(viewModel);
@@ -135,15 +136,15 @@ public class ExamplePageViewModelBuilder : IPageViewModelBuilder
         // You could alternatively inherit from PageViewModelBuilder and use the base implementation
         var viewModel = _pageViewModelFactory.CreateNotFoundPageViewModel();
 
-        _pageViewModelMapper.MapNotFoundPageViewModel(viewModel, mappingParameters);
+        await _pageViewModelMapper.MapNotFoundPageViewModelAsync(viewModel, mappingParameters);
 
         return Task.FromResult(viewModel);
     }
 
-    private Task ExampleCustomMappingAsync<TDisplayModel>(ICustomEntityDetailsPageViewModel<TDisplayModel> model)
-        where TDisplayModel : ICustomEntityDetailsDisplayViewModel
+    private Task ExampleCustomMappingAsync<TDisplayModel>(ICustomEntityPageViewModel<TDisplayModel> model)
+        where TDisplayModel : ICustomEntityPageDisplayModel
     {
-        return Task.FromResult(true);
+        return Task.CompletedTask;
     }
 }
 ```

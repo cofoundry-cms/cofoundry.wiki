@@ -11,10 +11,10 @@
 - [Routing](Routing)
 - [Pages](Pages)
 - [Page Templates](Page-Templates)
-- [Page Module Types](Page-Module-Types)
+- [Page Block Types](Page-Block-Types)
 - [Cofoundry View Helper](Cofoundry-View-Helper)
 - [Custom Entities](Custom-Entities)
-- [Custom Entity Details Pages](Custom-Entity-Details-Pages)
+- [Custom Entity Pages](Custom-Entity-Pages)
 - [Images](Images)
 - [Documents](Documents)
 - [Custom Error Pages](Custom-Error-Pages)
@@ -39,9 +39,6 @@
 - [Message Aggregator](Message-Aggregator)
 - [Caching](Caching)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
-- [Bundling & Minification](Bundling-&-Minification)
-- [AutoMapper](AutoMapper)
-
 
 ## Extensibility
 
@@ -52,8 +49,9 @@
 
 - [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
 - [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
-- [ImageResizing.ImageResizer](https://github.com/cofoundry-cms/Cofoundry.Plugins.ImageResizing.ImageResizer)
-- [QueuedMail](https://github.com/cofoundry-cms/Cofoundry.Plugins.QueuedMail)
+- [Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp)
+- [Mail.MailKit](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.MailKit)
+- [Mail.SendGrid](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.SendGrid)
 - [SiteMap](https://github.com/cofoundry-cms/Cofoundry.Plugins.SiteMap)
 - [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
 
