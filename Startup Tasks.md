@@ -4,7 +4,7 @@ This is particularly useful if you're creating a plugin or just want to keep you
 
 ## Types of Startup Tasks
 
-There are two types of startup tasks, one for each part of the startup process:
+There are two types of startup tasks, one for each part of the .net core startup process:
 
 - **IStartupServiceConfigurationTask:** These tasks run during the `ConfigureServices` block of your application startup. They run after `AddMvc()` has been called and provide you `IMvcBuilder` as a parameter to act on.
 - **IStartupConfigurationTask:** These tasks run during the `Configure` block of your application startup, which is typically where middleware gets registered. The tasks get passed an instance of `IApplicationBuilder`.

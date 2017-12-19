@@ -1,30 +1,44 @@
 ﻿When using Cofoundry in an asp.net web application, Cofoundry needs to manage the application startup process so that it can make sure everything is registered in the correct order and allow plugins to self-register.
 
-Startup uses Owin and requires you to initialize your application using an [Owin Startup](https://www.asp.net/aspnet/overview/owin-and-katana/owin-startup-class-detection) class, first registering a [DI integration package](https://www.nuget.org/packages?q=cofoundry+dependencyinjection) and then running `app.UseCofoundry()` to include Cofoundry in the pipeline.
+Integrating Cofoundry into your site is easy, simply add the `.AddCofoundry()` and `.UseCofoundry()` extension methods to your startup.cs file.
 
 **Example Startup.cs**
 
 ```csharp
-using Microsoft.Owin;
-using Owin;
-using Cofoundry.Plugins.DependencyInjection.AutoFac.Web;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Cofoundry.Web;
-
-[assembly: OwinStartup(typeof(MySite.Startup))]
 
 namespace MySite 
 {
     public class Startup
     {
-        public void Configuration(IAppBuilder app)
+        public IConfiguration Configuration { get; }
+
+        public Startup(IConfiguration configuration)
         {
-            // A DI integration package must be run before the main Cofoundry registration.
-            // To add your own dependency registrations, you can implement an IDependencyRegistration
-            // or use the overload to provide additional configuration
-            app.UseCofoundryAutoFacIntegration();
-    
+            Configuration = configuration;
+        }
+
+        public void ConfigureServices(IServiceCollection services)
+        {
+            // Register Cofoundry with the DI container. Must be run after AddMvc
+            services
+                .AddMvc()
+                .AddCofoundry(Configuration);
+        }
+
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+
             // Register Cofoundry into the pipeline. As part of this process it also initializes 
-            // MVC/WebApi and runs additional startup tasks.
+            // the MVC middleware and runs additional startup tasks.
             app.UseCofoundry();
         }
     } 
@@ -33,50 +47,103 @@ namespace MySite
 
 ## What happens at startup?
 
-The startup process is modularized into a set of tasks that all implement `IStartupTask`, which makes it really easy to inject your own startup tasks into the process (the [Startup Tasks](Startup-Tasks) docs has more info about creating your own).
+### AddCofoundry()
 
-Here's a list of everything Cofoundry does at startup.
+This method sets up the dependency resolver for Cofoundry, registering all internal components, modules and any auto-registered types such as command and query handlers. `AddCofoundry()` is called after `AddMvc()` which allows you to customize your MVC configuration independently.
 
-- **[AutoUpdateMiddlewareRegistrationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/AutoUpdateMiddlewareRegistrationStartupTask.cs)** Initializes the [Auto Update](Auto-Update) process
-- **[ViewEngineInitializationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/ViewEngineInitializationStartupTask.cs)** Initializes the custom view engine required to pull in embedded resources from Cofoundry modules.
-- **[JsonConverterConfigurationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/JsonConverterConfigurationStartupTask.cs)** Configures the default JsonSerialization settings using `IJsonSerializerSettingsFactory`
-- **[MvcConfigurationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MvcConfigurationStartupTask.cs)** Initializes Asp.Net MVC with a couple of Cofoundry settings
-- **[WebApiConfigurationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/WebApiConfigurationStartupTask.cs)** Configures Asp.Net WebApi and runs `config.EnsureInitialized()`. If you need to add your own web api configuration it's best to override and wrap the `IWebApiStartupConfiguration` implementation.
-- **[MvcFilterConfigurationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MvcFilterConfigurationStartupTask.cs)** Registers a few Cofoundry MVC filters 
-- **[MvcRouteConfigurationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MvcRouteConfigurationStartupTask.cs)** Registers Cofoundry content routes, initializes embedded resource routing and registers and routes configured in `IRouteRegistration` classes.
-- **[AutoMapperConfigurationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/AutoMapperConfigurationStartupTask.cs)** Bootstraps AutoMapper, registering [`Profile`](https://github.com/AutoMapper/AutoMapper/wiki/Configuration#profile-instances) classes. See [AutoMapper integration](https://github.com/cofoundry-cms/cofoundry/wiki/AutoMapper) docs for more info.
-- **[BundlingInitializationStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/BundlingInitializationStartupTask.cs)** Initializes Asp.Net Bundling, registering `IBundleRegistration` classes. See [Bundling & Minification](Bundling & Minification) docs for more info.
-- **[MessageSubscriptionInitializerStartupTask](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MessageSubscriptionInitializerStartupTask.cs)** Bootstraps the [Message Aggregator](Message-Aggregator), registering `IMessageSubscriptionRegistration` classes
+Once dependencies are registered, Cofoundry will look for classes that implement `IStartupServiceConfigurationTask` and execute them. Cofoundry itself only includes a single configuration task, but plugin developers can use this as an integration point.
 
-Note that plugins may also inject their own startup tasks in this process.
+- **[CofoundryStartupServiceConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/ServiceConfigurationTasks/CofoundryStartupServiceConfigurationTask.cs)** Sets up auth (user areas) and configures a number of MVC settings
 
-## Customizing the Startup Process
+See the [Startup Tasks](Startup-Tasks) documentation for information on creating your own startup tasks.
 
-Many startup tasks include their own insertion points that allow you to include your own registrations e.g. `IRouteRegistration` or `IBundleRegistration` (see the documentation area for each of thsse as to how these systems work).
+### UseCofoundry()
 
-Additionally each startup task tends to use an injectable initializer that can be overridden using the [Dependency Injection](Dependency-Injection) system.
+This method registers Cofoundry into the application pipeline by running all registered `IStartupConfigurationTask` implementations in order. 
+
+Here is a list of tasks bundled in Cofoundry (note that plugins authors may inject their own startup tasks):
+
+- **[AuthStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/AuthStartupConfigurationTask.cs)** Adds the asp.net auth middleware into the pipeline.
+- **[AutoUpdateMiddlewareStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/AutoUpdateMiddlewareStartupConfigurationTask.cs)** Initializes the [Auto Update](Auto-Update) process.
+- **[JsonConverterStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/JsonConverterStartupConfigurationTask.cs)** Configures the default JsonSerialization settings using `IJsonSerializerSettingsFactory`
+- **[StaticFileStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/StaticFiles/StaticFileStartupConfigurationTask.cs)** Adds the asp.net static files middleware with a default configuration. You can customize this by overriding the [default](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/StaticFiles/DefaultStaticFileOptionsConfiguration.cs) `IStaticFileOptionsConfiguration` implementationusing [DI](Dependency-Injection#overriding-registrations).
+- **[MessageAggregatorStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MessageAggregatorStartupConfigurationTask.cs)** Bootstraps the [Message Aggregator](Message-Aggregator), registering `IMessageSubscriptionRegistration` classes
+- **[MvcStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MvcStartupConfigurationTask.cs)** Adds the ASP.Net MVC middleware to the pipeline and sets up [Cofoundry routing](Routing).
+
+See the [Startup Tasks](Startup-Tasks) documentation for information on creating your own startup tasks.
+
+## Advanced
+
+### Customizing the Startup Process
+
+Many startup tasks include their own insertion points that allow you to include your own registrations e.g. `IRouteRegistration` for [registering MVC routes](Routing) or `IResourceFileProviderRegistration` for adding extra file providers to the view engine.
+
+Additionally each startup task tends to use an injectable initializer that can be overridden using the [Dependency Injection](Dependency-Injection) system such as `IJsonSerializerSettingsFactory` or `IStaticFileOptionsConfiguration`.
 
 As a last resort we also provide a configuration option that lets you filter the startup task collection in any way you choose:
 
 ```csharp
 public class Startup
 {
-    public void Configuration(IAppBuilder app)
+    // ..other startup code ommited
+    
+    public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     {
-        app.UseCofoundryAutoFacIntegration();
-        app.UseCofoundry(config => config.FilterStartupTasks(MyStartupTaskFilter));
+        app.UseCofoundry(c =>
+        {
+            c.StartupTaskFilter = MyStartupTaskFilter;
+        });
     }
 
-    private IEnumerable<IStartupTask> MyStartupTaskFilter(IEnumerable<IStartupTask> startupTasks)
+    private IEnumerable<IStartupConfigurationTask> MyStartupTaskFilter(IEnumerable<IStartupConfigurationTask> startupTasks)
     {
-        // E.g. maybe we wanted to remove the JsonConverter config task for some reason
-        return startupTasks.Where(t => !(t is JsonConverterConfigurationStartupTask));
+        // e.g. maybe we wanted to remove the JsonConverter config task for some reason
+        return startupTasks.Where(t => !(t is JsonConverterStartupConfigurationTask));
     }
 }
 ```
 
-## Feedback
+### AssemblyDiscoveryRules
 
-*This is an area that may change when we move to Asp.Net Core and we're also interested in feedback as to whether this is the best way to bootstrap your application, whether it gives you enough flexibility and whether the api feels right. See [Issue 47](https://github.com/cofoundry-cms/cofoundry/issues/47) to add feedback*
+To support plugins and automatic dependency registration Cofoundry has to scan your applications assemblies at startup. To reduce the impact of scanning for types we only pick out assemblies we think will contain plugins and Cofoundry types. This selection process is based on discovery rules, with the [default rule set](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/AssemblyPartsDiscovery/Rules/CofoundryAssemblyDiscoveryRule.cs) picking up assemblies with a name that either:
 
+- **Starts with "Cofoundry",** e.g. "Cofoundry", "Cofoundry.Domain", "Cofoundry.Admin"
+- **Starts with your applications assembly name,** e.g. "MyApplication", "MyApplication.Domain", "MyApplication.Data"
+- **Includes the word "Plugin" after the start,** e.g. "Cofoundry.Plugin.SiteMap", "MyLib.Plugin.Helpers"
+
+If this ruleset is too restrictive, you can add or replace rules during application startup:
+
+**ExampleAssemblyDiscoveryRule.cs**
+
+```csharp
+using Microsoft.Extensions.DependencyModel;
+using Cofoundry.Web;
+
+public class ExampleAssemblyDiscoveryRule : IAssemblyDiscoveryRule
+{
+    public bool CanInclude(RuntimeLibrary libraryToCheck, IAssemblyDiscoveryRuleContext context)
+    {
+        return libraryToCheck.Name == "MyCompany.CofoundryHelpers";
+    }
+}
+
+```
+
+**Startup.cs**
+
+```csharp
+public class Startup
+{
+    // ..other startup code ommited
+    
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services
+            .AddMvc()
+            .AddCofoundry(Configuration, c =>
+            {
+                c.AssemblyDiscoveryRules.Add(new ExampleAssemblyDiscoveryRule());
+            });
+    }
+}
 
