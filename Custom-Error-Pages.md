@@ -1,10 +1,49 @@
-﻿By default the stock Cofoundry pages will use your default layout page to render in, but usually you'll have your own custom styles and you'll want to do more customization. 
+﻿Cofoundry automatically bootstraps the ASP.NET Core error handling middleware to provide you with friendly error pages out of the box for exceptions and for other error status codes such as 404s. 
 
-Cofoundry lets you customize a handful of different error pages. Each one should be placed in your 'Views/Shared' folder, where it will be picked up by Cofoundry.
+## The Developer Exception Page
+
+By default, when running in the development environment, Cofoundry will automatically add the [developer exception page](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/error-handling#the-developer-exception-page) to give you detailed information on exceptions.
+
+This behavior can be overridden using the `Cofoundry:Debug:DeveloperExceptionPageMode` setting, which can have the values *"DevelopmentOnly"*, *"On"* or *"Off"*.
+
+**Example appsettings.json**
+
+```
+{
+  "Cofoundry": {
+    "Debug": {
+      "DeveloperExceptionPageMode": "On"
+    }
+  }
+}
+```
+
+## Customizing the Error Page
+
+By default the built-in error page will use your default layout page to render in, but typically you'll want to override this and have your own page with custom text and styles.
+
+Cofoundry lets you customize a handful of different error pages. Each one should be placed in your **'Views/Shared'** folder, where it will be automatically discovered.
+
+#### Generic Error
+
+Unless you specify other error view files, all errors will display the generic error page. To override this built-in view you should create a file named **Error.cshtml**, which can use the `IErrorPageViewModel` as the model.
+
+```html
+@model IErrorPageViewModel
+
+<div class="container">
+
+    <h1>Error: @Model.StatusCodeDescription</h1>
+
+    <p>Uh oh! There's been an error!</p>
+
+</div>
+
+```
 
 #### Not Found (404)
 
-This file should be named **NotFound.cshtml** and can use the `NotFoundPageViewModel` as the model.
+By default 404 errors are displayed using the generic error view, but often you'll want to create a specific view for this common type of error. To do this create a file named **NotFound.cshtml**, which can use  `INotFoundPageViewModel` as the model.
 
 ```html
 @model INotFoundPageViewModel
@@ -12,7 +51,7 @@ This file should be named **NotFound.cshtml** and can use the `NotFoundPageViewM
 <h1>Not Found</h1>
 
 <p>
-    Sorry, that page could not be found
+    Sorry, the page <strong>@Model.Path</strong> could not be found
 </p>
 
 ```
@@ -50,30 +89,9 @@ public class ProductController : Controller
 }
 ```
 
-#### Error (500)
+#### Other Status Codes
 
-This file should be named **Error.cshtml** and can use the `ErrorPageViewModel` as the model.
+You can add custom error pages for other http status codes by creating a file using the status code as the name, e.g. **400.cshtml** or **418.cshtml** which can use `IErrorPageViewModel` as the model.
 
-```html
-@model ErrorPageViewModel
 
-<h1>Error!</h1>
 
-<p>
-    There has been an error! Sorry about that…
-</p>
-
-```
-
-#### Forbidden (403)
-
-This file should be named **Forbidden.cshtml** and does not have a view model.
-
-```html
-<h1>Access denied</h1>
-
-<p>
-    You don't have permission to view this page
-</p>
-
-```

@@ -30,13 +30,8 @@ namespace MySite
                 .AddCofoundry(Configuration);
         }
 
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app)
         {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-
             // Register Cofoundry into the pipeline. As part of this process it also initializes 
             // the MVC middleware and runs additional startup tasks.
             app.UseCofoundry();
@@ -63,10 +58,11 @@ This method registers Cofoundry into the application pipeline by running all reg
 
 Here is a list of tasks bundled in Cofoundry (note that plugins authors may inject their own startup tasks):
 
+- **[ErrorHandlingMiddlewareConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/ErrorHandlingMiddlewareConfigurationTask.cs)** Configures the error pages returned by the application for both exceptions and error status codes such as 404s. This is done using the built-in the ASP.NET error handling and status code pages middleware. For more information see the docs for [Custom Error Pages](Custom-Error-Pages)
 - **[AuthStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/AuthStartupConfigurationTask.cs)** Adds the asp.net auth middleware into the pipeline.
 - **[AutoUpdateMiddlewareStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/AutoUpdateMiddlewareStartupConfigurationTask.cs)** Initializes the [Auto Update](Auto-Update) process.
 - **[JsonConverterStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/JsonConverterStartupConfigurationTask.cs)** Configures the default JsonSerialization settings using `IJsonSerializerSettingsFactory`
-- **[StaticFileStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/StaticFiles/StaticFileStartupConfigurationTask.cs)** Adds the asp.net static files middleware with a default configuration. You can customize this by overriding the [default](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/StaticFiles/DefaultStaticFileOptionsConfiguration.cs) `IStaticFileOptionsConfiguration` implementationusing [DI](Dependency-Injection#overriding-registrations).
+- **[StaticFileStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/StaticFiles/StaticFileStartupConfigurationTask.cs)** Adds the asp.net static files middleware with a default configuration. You can customize this by overriding the [default](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/StaticFiles/DefaultStaticFileOptionsConfiguration.cs) `IStaticFileOptionsConfiguration` implementation using [DI](Dependency-Injection#overriding-registrations).
 - **[MessageAggregatorStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MessageAggregatorStartupConfigurationTask.cs)** Bootstraps the [Message Aggregator](Message-Aggregator), registering `IMessageSubscriptionRegistration` classes
 - **[MvcStartupConfigurationTask:](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Web/App_Start/StartupTasks/MvcStartupConfigurationTask.cs)** Adds the ASP.Net MVC middleware to the pipeline and sets up [Cofoundry routing](Routing).
 

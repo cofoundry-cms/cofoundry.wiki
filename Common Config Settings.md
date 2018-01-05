@@ -37,10 +37,13 @@
 
 ## DebugSettings
 
-*These settings are intended to be used when working with the Cofoundry source code.*
+- **Cofoundry:Debug:DisableRobotsTxt** Disables the dynamic robots.txt file and instead serves up a file that disallows all.
+ 
+- **Cofoundry:Debug:DeveloperExceptionPageMode** Used to indicate whether the application should show the developer exception page with full exception details or not. By default this is set to "DevelopmentOnly"; other values include "On" or "Off".
 
-- **Cofoundry:DebugSettings:DisableRobotsTxt** Disables the dynamic robots.txt file and instead serves up a file that disallows all.
-- **Cofoundry:DebugSettings:UseUncompressedResources** By default Cofoundry will try and load minified css/js files, but this can be overriden for debugging purposes and an uncompressed version will try and be located first.
-- **Cofoundry:DebugSettings:BypassEmbeddedContent** Use this to bypass resources embedded in assemblies and instead load them straight from the  file system. This is intended to be used when debugging the Cofoundry project to avoid having to re-start the project when embedded resources have been updated. False by default.
-- **Cofoundry:DebugSettings:EmbeddedContentPhysicalPathRootOverride** If bypassing embedded content, `MapPath` will be used to determine the folder root unless this override is specified. The assembly name is added to the path to make the folder root of the project with the resource in.
+*The following settings are intended to be used when working with the Cofoundry source code.*
+
+- **Cofoundry:Debug:UseUncompressedResources** By default Cofoundry will try and load minified css/js files, but this can be overriden for debugging purposes and an uncompressed version will try and be located first.
+- **Cofoundry:Debug:BypassEmbeddedContent** Use this to bypass resources embedded in assemblies and instead load them straight from the  file system. This is intended to be used when debugging the Cofoundry project to avoid having to re-start the project when embedded resources have been updated. False by default.
+- **Cofoundry:Debug:EmbeddedContentPhysicalPathRootOverride** If bypassing embedded content, `MapPath` will be used to determine the folder root unless this override is specified. The assembly name is added to the path to make the folder root of the project with the resource in.
 

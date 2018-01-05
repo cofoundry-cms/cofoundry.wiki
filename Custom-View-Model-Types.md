@@ -1,14 +1,15 @@
-﻿Sometimes you may want to customize the data sent to your views by the dynamic page system. There are three types of view models Cofoundry uses for dynamic views:
+﻿Sometimes you may want to customize the data sent to your views by the dynamic page system. There are four types of view models Cofoundry uses for dynamic views:
 
 - **IPageViewModel:** Used for most dynamic pages. The base type is `PageViewModel`.
 - **ICustomEntityPageViewModel<TDisplayModel>:** Generic view model type used for [custom entity pages](https://github.com/cofoundry-cms/cofoundry/wiki/Custom-Entity-Pages). Base type is `CustomEntityPageViewModel<TDisplayModel>`.
-- **INotFoundPageViewModel:** A simple model used for the 404 template. 
+- - **IErrorPageViewModel:** A simple model used for error pages. 
+- **INotFoundPageViewModel:** A simple model used for the 404 page. 
 
 To use a different model you will first need to create a class that implements one of the three view model interfaces or extend one the base classes.
 
 #### ExamplePageViewModel.cs
 
-In this example we extend the base `PageViewModel` class and add a simple string property. More commonly you may with to add global data like SEO or custom user data that can be used in your layout pages.
+In this example we extend the base `PageViewModel` class and add a simple string property. More commonly you may want to add global data like SEO or custom user data that can be used in your layout pages.
 
 ```csharp
 using Cofoundry.Web;
@@ -43,6 +44,11 @@ public class ExamplePageViewModelFactory : IPageViewModelFactory
     public ICustomEntityPageViewModel<TDisplayModel> CreateCustomEntityPageViewModel<TDisplayModel>() where TDisplayModel : ICustomEntityPageDisplayModel
     {
         return new ExampleCustomEntityPageViewModel<TDisplayModel>();
+    }
+    
+   public INotFoundPageViewModel CreateNotFoundPageViewModel()
+    {
+        return new ExampleNotFoundPageViewModel();
     }
 
     public INotFoundPageViewModel CreateNotFoundPageViewModel()
@@ -130,6 +136,17 @@ public class ExamplePageViewModelBuilder : IPageViewModelBuilder
         return viewModel;
     }
 
+    public async Task<IErrorPageViewModel> BuildErrorPageViewModelAsync(ErrorPageViewModelBuilderParameters mappingParameters)
+    {
+        // This example show using the default behaviour without any customization
+        // You could alternatively inherit from PageViewModelBuilder and use the base implementation
+        var viewModel = _pageViewModelFactory.CreateErrorPageViewModel();
+
+        await _pageViewModelMapper.MapErrorPageViewModelAsync(viewModel, mappingParameters);
+
+        return viewModel;
+    }
+    
     public Task<INotFoundPageViewModel> BuildNotFoundPageViewModelAsync(NotFoundPageViewModelBuilderParameters mappingParameters)
     {
         // This example show using the default behaviour without any customization
