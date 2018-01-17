@@ -133,7 +133,7 @@ Implement this interface to define a custom entity type that can have it's list 
     - *Full:* Each custom entity will have an ordering set. This is only intended for smaller lists of entities and will not work for collections with more than 60 elements.
     - *Partial:* Partial ordering where an ordering is specified for a subset of entities and the rest take a natural ordering.
 
-### ICustomisedTermCustomEntityDefinition
+### ICustomizedTermCustomEntityDefinition
 
 Implement this interface to define custom terminology to use in the UI for a custom entity. Otherwise default terms will be used.
 
