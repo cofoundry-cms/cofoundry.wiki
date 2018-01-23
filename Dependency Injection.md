@@ -68,3 +68,48 @@ public class ExampleOverrideRegistration : IDependencyRegistration
 - **RegistrationOverridePriority.Normal:** Default and the option to typically use in a plugin. Will override the existing implementation and any low level (typically default/placeholder) implementation.
 - **RegistrationOverridePriority.High:** A higher level priority that should rarely be used (and never in the framework or plugins), but may be needed in a client application to override a plugin.
 
+## Registering Dependencies in other assemblies
+
+Cofoundry uses a rule based system to determine which assemblies to scan for dependencies on startup. To keep the startup process lean, the default ruleset scans assemblies with names that match one the following criteria:
+
+- Contains the text *"Cofoundry"*, e.g. `Cofoundry.Core` or `MyApp.CofoundryModule`
+- Starts with the entry assembly name (typically your web app project name) e.g. `MyApp` or `MyApp.Domain`
+- Contains the text *"Plugin"*, but not at the start, e.g. `Cofoundry.Plugin.Azure` or `MyApp.MyPlugin` 
+
+#### Custom Discovery Rules
+
+You can implement your own discovery rules by implementing `IAssemblyDiscoveryRule` and registering it with Cofoundry during application startup:
+
+**MyAssemblyDiscoveryRule.cs**
+```csharp
+using Cofoundry.Web;
+using Microsoft.Extensions.DependencyModel;
+
+public class MyAssemblyDiscoveryRule : IAssemblyDiscoveryRule
+{
+    public bool CanInclude(
+        RuntimeLibrary libraryToCheck, 
+        IAssemblyDiscoveryRuleContext context
+        )
+    {
+        return libraryToCheck.Name.StartsWith("MyNamespace.");
+    }
+}
+```
+
+**Startup.cs**
+```csharp
+// other code removed
+
+public void ConfigureServices(IServiceCollection services)
+{
+    services
+        .AddMvc()
+        .AddCofoundry(Configuration, c =>
+        {
+            c.AssemblyDiscoveryRules.Add(new MyAssemblyDiscoveryRule());
+        });
+}
+```
+
+By amending the collection you can also remove the default 
