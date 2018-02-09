@@ -39,6 +39,9 @@
 - [Message Aggregator](Message-Aggregator)
 - [Caching](Caching)
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
+- [Html Sanitizer](Html-Sanitizer)
+- [Static Files](Static-Files)
+
 
 ## Extensibility
 

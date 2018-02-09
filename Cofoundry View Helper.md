@@ -2,7 +2,7 @@
 
 When injecting the helper we recommend aliasing it as `Cofoundry`, for example:
 
-```
+```html
 @using Cofoundry.Domain
 
 @model MyTestViewModel
@@ -24,7 +24,7 @@ When injecting the helper we recommend aliasing it as `Cofoundry`, for example:
 - **@Cofoundry.Routing:** Helpers for generating links to Cofoundry content
 - **@Cofoundry.Settings:** Helper for accessing configuration settings from a view
 - **@Cofoundry.CurrentUser:** Helpers for accessing information about the currently logged in user
-- **@Cofoundry.UI:** Helper for accessing Cofoundry UI controls.
+- **@Cofoundry.StaticFiles:** Helper for resolving versioned urls to static files. [See docs](Static-Files)
 - **@Cofoundry.Js:** Helper for working with javascript from .net code
-- **@Cofoundry.Sanitizer:** Helper for sanitizing html before it output to the page. You'd typically want to use this when rendering out user inputted data which may be vulnerable to XSS attacks. [See Html Sanitizer docs for more info](Html-Sanitizer)
+- **@Cofoundry.Sanitizer:** Helper for sanitizing html before it output to the page. You'd typically want to use this when rendering out user inputted data which may be vulnerable to XSS attacks. [See docs](Html-Sanitizer)
 - **@Cofoundry.Html:** Miscellaneous helper functions to make working work html views easier.
