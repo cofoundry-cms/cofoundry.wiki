@@ -74,7 +74,7 @@ Cofoundry uses a rule based system to determine which assemblies to scan for dep
 
 - Contains the text *"Cofoundry"*, e.g. `Cofoundry.Core` or `MyApp.CofoundryModule`
 - Starts with the entry assembly name (typically your web app project name) e.g. `MyApp` or `MyApp.Domain`
-- Contains the text *"Plugin"*, but not at the start, e.g. `Cofoundry.Plugin.Azure` or `MyApp.MyPlugin` 
+- Contains the text *"Plugin"*, but not at the start, e.g. `Cofoundry.Plugins.Azure` or `MyApp.MyPlugin` 
 
 #### Custom Discovery Rules
 

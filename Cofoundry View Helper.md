@@ -26,5 +26,5 @@ When injecting the helper we recommend aliasing it as `Cofoundry`, for example:
 - **@Cofoundry.CurrentUser:** Helpers for accessing information about the currently logged in user
 - **@Cofoundry.UI:** Helper for accessing Cofoundry UI controls.
 - **@Cofoundry.Js:** Helper for working with javascript from .net code
-- **@Cofoundry.Sanitizer:** Helper for sanitizing html before it output to the page. You'd typically want to use this when rendering out user inputted data which may be vulnerable to XSS attacks.
+- **@Cofoundry.Sanitizer:** Helper for sanitizing html before it output to the page. You'd typically want to use this when rendering out user inputted data which may be vulnerable to XSS attacks. [See Html Sanitizer docs for more info](Html-Sanitizer)
 - **@Cofoundry.Html:** Miscellaneous helper functions to make working work html views easier.
