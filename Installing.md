@@ -48,7 +48,7 @@ This is just an example of how you'd typically create a new site, but you can qu
 
 #### Configuring the site
 
-The Nuget installation is intended to be unobtrusive to avoid causing conflicts with your existing configuration and settings. This means there are a few manual changes you'll need to make to your application to get up and running. 
+The Nuget installation is intended to be unobtrusive to avoid causing conflicts with your existing configuration and settings, however, there are a few manual changes you'll need to make to your application to get up and running. 
 
 1. Open your *Web.config* and add a connection string named 'Cofoundry' that points to the database you just created
 
@@ -107,7 +107,23 @@ namespace MySite
 }
 ```
 
-3. Start the application and you will be greeted with the setup screen, use this to register an administrator account.
+3. Ensure your Cofoundry project is compatible with view pre-compilation by setting `MvcRazorExcludeViewFilesFromPublish` and `MvcRazorExcludeRefAssembliesFromPublish` to false in your .csproj project file (see [deployment documentation](deployment-&-publishing) for reasons why):
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <MvcRazorExcludeViewFilesFromPublish>false</MvcRazorExcludeViewFilesFromPublish>
+    <MvcRazorExcludeRefAssembliesFromPublish>false</MvcRazorExcludeRefAssembliesFromPublish>
+  </PropertyGroup>
+  
+  <!-- other nodes removed for clarity -->
+  
+</Project>
+```
+
+4. Start the application and you will be greeted with the setup screen, use this to register an administrator account.
  
 Congratulations, you've installed Cofoundry! For more information on the startup process see [Website Startup](Website-Startup).
 
