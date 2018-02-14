@@ -68,15 +68,6 @@ Queries are read only and should never cause changes to be made to the data stor
 
 You can execute queries using an instance of `IQueryExecutor`  using `queryExecutor.ExecuteAsync(query)`, this will automatically lookup the handler and run it, providing the contextual information needed to run the query.
 
-## Query Helpers
-
-Because we're quite often creating certain types of query (e.g. get all of this, or get that by id), there's a few extension methods on `IQueryExecutor` that help reduce the amount of code you have to write by using a generic query - all you have to do is write the query handler using the generic query:
-
-- **GetAllAsync** `GetAllQuery<TEntity>`
-- **GetAsync** `GetQuery<TEntity>`
-- **GetByIdAsync** `GetByIdQuery<TEntity>` or `GetByStringQuery<TEntity>`
-- **GetByIdRangeAsync** `GetByIdRangeQuery<TEntity>` or `GetByStringRangeQuery<TEntity>`
-
 ## Commands
 
 Commands work in a similar way to queries, first we define a class that implements `ICommand` and then a handler that implements `IAsyncCommandHandler`. Similarly we have an executor for commands called `ICommandExecutor`. 

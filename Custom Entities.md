@@ -150,5 +150,3 @@ Custom entity data can be used in a number of different ways:
 ## What's Happening Under The Hood
 
 Whilst the core custom entity properties, definition and version data is stored as *structured data* (relational sql tables), the data models are stored as *unstructured data* (serialized json). This helps us strike a balance between speed, integrity and flexibility. For custom entities we sacrifice a little of this speed and data integrity to provide super flexibility, but we do have some measures in place to mitigate the downsides such as caching, batch lookups and dependency logging.
-
-TODO: Document `EntityDependencyAttribute` and `EntityDependencyCollectionAttribute`
