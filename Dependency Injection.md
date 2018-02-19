@@ -1,8 +1,10 @@
-﻿Cofoundry relies heavily on dependency injection, building on top of the built in [.NET Core dependency abtractions](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection). You can continue to use the .NET Core dependency framework, but you may wish to take advantage of Cofoundry DI features such as:
+﻿Cofoundry relies heavily on dependency injection, building on top of the [.NET Core dependency abtractions](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) to provide additional features such as:
 
 - Automatic registrations
 - Modular dependency registrations
 - Overriding existing implementations
+
+These features are essential for Cofoundry's modular framework to work, and you may find benefit in using them structure your code, however, for most scenarios you can continue to use the .NET Core dependency framework if you prefer.
 
 ## Automatic Registrations
 
@@ -33,7 +35,7 @@ public class ExampleRegistration : IDependencyRegistration
     public void Register(IContainerRegister container)
     {
         container
-            .RegisterType<IMyService, MyService>()
+            .Register<IMyService, MyService>()
             .RegisterInstance<ExampleHelper>()
             .RegisterAll<IExampleTask>()
             .RegisterGeneric(typeof(IRepository<>), typeof(Repository<>));
@@ -53,11 +55,11 @@ public class ExampleOverrideRegistration : IDependencyRegistration
     public void Register(IContainerRegister container)
     {
         var registrationOptions = new RegistrationOptions() { ReplaceExisting = true };
-        container.RegisterType<IMyService, MyService>(registrationOptions);
+        container.Register<IMyService, MyService>(registrationOptions);
 
         // OR use the static helper
 
-        container.RegisterType<IMyService, MyService>(RegistrationOptions.Override());
+        container.Register<IMyService, MyService>(RegistrationOptions.Override());
     }
 }
 ```
@@ -111,5 +113,3 @@ public void ConfigureServices(IServiceCollection services)
         });
 }
 ```
-
-By amending the collection you can also remove the default 

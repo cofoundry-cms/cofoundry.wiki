@@ -44,13 +44,14 @@
 - [Static Files](Static-Files)
 
 
-## Extensibility
+## Admin Panel
 
+- [Dashboard Customization](Dashboard-Customization)
 - [Creating an Admin Module](Creating-an-Admin-Module)
-- [Creating a Plugin](Creating-a-Plugin)
 
 ## Plugins
 
+- [Creating a Plugin](Creating-a-Plugin)
 - [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
 - [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
 - [Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp)
