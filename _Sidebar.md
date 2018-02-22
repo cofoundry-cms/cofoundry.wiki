@@ -3,7 +3,7 @@
 - [Overview](Overview)
 - [Sample Projects](Sample-Projects)
 - [Installing](Installing)
-- [Deployment & Publishing](deployment-&-publishing)
+- [Publishing & Deployment](Publishing-&-Deployment)
 - [Status and Roadmap](Status-and-Roadmap)
 - [Feedback & Community](Feedback-&-Community)
 
