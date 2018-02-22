@@ -1,9 +1,7 @@
-We're currently inviting feedback based on our 0.1.x early preview releases, so please get in touch if you have any feedback.
+Our latest release marks the completion of our .NET Core migration. You can read more about it on our [Cofoundry 0.2 release announcement](https://www.cofoundry.org/blog).
 
-A big part of the next release will be making the transition to .Net Core as we see this as an important milestone in the development of .Net and we want Cofoundry to be able to support this platform fully. There will be a number of breaking changes in switching to the new .Net Core platform so we want to get the transition out of the way sooner rather than later.
+## What's next
 
-## .Net Core Migration Progress
+With such a large amount of infrastructural development behind us, we're keen to get back to feature development. We're yet to plan out exactly what will go into next release but you can check our [GitHub milestones](https://github.com/cofoundry-cms/cofoundry/milestones) to get an idea of what might be included. 
 
-Pre-release packages and sample projects are now available for Cofoundry running on .net core, find out more by reading [this blog post](https://www.cofoundry.org/blog/10/cofoundry-on-net-core-02-pre-release-packages-and-sample-projects-now-available).
-
-Work on the ASP.Net Core conversion is taking place in the [release/0.2.0](https://github.com/cofoundry-cms/cofoundry/tree/release/0.2.0) branch and issues are tracked in the [0.2 (netcore) milestone](https://github.com/cofoundry-cms/cofoundry/milestone/6)
+A little bit further down the line we're going to re-visit upgrading our admin panel framework. Currently this uses Angular 1.6 and has been developed with expensibility in mind, however it isn't as easy to develop with as we'd like and we're keen to improve the experience before we start documenting it and pushing it as a feature. We've already started experimenting with migrating to Angular 4 and it's likely that we'll continue down that road.
