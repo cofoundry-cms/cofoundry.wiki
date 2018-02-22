@@ -48,7 +48,7 @@ These samples focus on specific areas of functionality in Cofoundry.
 
 ### [Cofoundry.Samples.PageBlockTypes](https://github.com/cofoundry-cms/Cofoundry.Samples.PageBlockTypes)
 
-A bare website showing various examples of how to implement page module types including
+A bare website showing various examples of how to implement page block types including
 
 - Using data model attributes
 - Querying for data
