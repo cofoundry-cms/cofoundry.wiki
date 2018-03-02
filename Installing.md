@@ -50,7 +50,7 @@ This is just an example of how you'd typically create a new site, but you can qu
 
 The Nuget installation is intended to be unobtrusive to avoid causing conflicts with your existing configuration and settings, however, there are a few manual changes you'll need to make to your application to get up and running. 
 
-1. Open your *Web.config* and add a connection string named 'Cofoundry' that points to the database you just created
+1. Open your *appsettings.json* and add a connection string named 'Cofoundry' that points to the database you just created
 
 ```js
 {
