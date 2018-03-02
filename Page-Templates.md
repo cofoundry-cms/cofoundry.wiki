@@ -24,7 +24,7 @@ There's no file naming convention so it's up to you, however the display name of
 `ICofoundryTemplateHelper<TModel>` is an enhanced version of the [Cofoundry view helper](Cofoundry-View-Helper) and is injected at the top of your view in the same way you would inject any service. When injecting the helper we recommend aliasing it as `Cofoundry`.
 
 **ExampleTemplate.cshtml**
-```
+```html
 @using Cofoundry.Web
 @using Cofoundry.Domain
 
@@ -48,7 +48,7 @@ There's no file naming convention so it's up to you, however the display name of
 
 Each template can have multiple **Regions**, which define areas where dynamic content can be added. Each region can contain 0 or more blocks, these are essentially customizable pieces of content that could be as simple as a single line of text or more complicated like an image gallery. Here's a simple example of a region definition:
 
-```
+```html
 <div>
     @await Cofoundry.Template.Region("Body").InvokeAsync()
 </div>
@@ -61,7 +61,7 @@ This will define a region named *Body* that:
  
 Additional options can be added using the fluent region builder. Here's a more complex example:
 
-```
+```html
 <div>
     @(await Cofoundry.Template.Region("LeadText")
         .AllowMultipleBlocks()
