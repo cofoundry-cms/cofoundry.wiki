@@ -21,6 +21,10 @@ Cofoundry has a range of built in data annotations that either enhance existing 
 - **Document:** Use with an (optionally nullable) integer to indicate this is for the id of a DocumentAsset. A non-null integer indicates this is a required field. Optional parameters allow you to restricts the file extensions permitted to be selected.
 - **Html:** Use this to decorate a string field and provide a UI hint to the admin interface to display an html editor field. Toolbar options can be specified in the constructor and the CustomToolbar property can be used to show a completely custom toolbar.
 - **MultiLineText:** Use this to decorate a string field and provide a UI hint to the admin interface to display a text area field
+- **NestedDataModelCollection:** Use this to decorate a collection of INestedDataModel objects, allowing them to be edited in the admin UI. Optional parameters indicate whether the collection is sortable.
+- **PreviewTitle:** Indicates the property of a model that can be used as a title, name or short textual identifier. Typically this is used in a grid of items to identify the row.
+- **PreviewImage:** Indicates the property of a model that can be used as the main image when displaying the model. Typically this is used in a grid of items to show an image representation of the row.
+- **PreviewDescription:** Indicates the property of a model that can be used as a description field. Typically this is used in a grid of items to describe the item.
 - **CustomEntity:** Use this to decorate an integer and indicate that it should be the id for a custom entity of a specific type.
 - **CustomEntityCollection:** Allows a user to pick multiple custom entities of a specific type, which can optionally have 'drag and drop' ordering. Designed to be applied to an `int[]` property.
 - **CustomEntityMultiTypeCollection:** Use this to decorate an integer array and indicate that it should be a collection of custom entity ids for a specific custom entity type. Optional parameters indicate whether the collection is sortable.
@@ -35,6 +39,52 @@ Cofoundry has a range of built in data annotations that either enhance existing 
 - **EntityDependency:** This can be used to decorate an integer id property that links to another entity. The entity must have a definition that implements `IDependableEntityDefinition`. Defining relations allow the system to detect and prevent entities used in required fields from being removed.
 - **EntityDependencyCollection:** This can be used to decorate an integer id array property that links to a set of entities. The entity must have a definition that implements `IDependableEntityDefinition`. Defining relations allow the system to detect and prevent entities used in required fields from being removed.
 - **CustomEntityRouteData:** Use this to mark up a property in a custom entity data model, this property will be extracted and added to the cached `CustomEntityRoute` object and therefore make the property available for routing operations without having to re-query the db. E.g. for a blog post custom entity you could mark up a category Id and then use this in an `ICustomEntityRoutingRule` to create a /category/blog-post url route
+
+## Nested Data Models
+
+Cofoundry allows you to nest data models, which is a simple and flexible way to create more complex data with an auto-generating admin interface. Nested data models should implement the `INestedDataModel` interface, and can then be included as a child property of your data model. 
+
+The `NestedDataModelCollection` data attribute is used to markup the property and tell the admin UI to render an editor that let's you update the collection.
+
+A good example of this is creating a page block type data model for a carousel, which contains a collection of items for each slide:
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+using Cofoundry.Domain;
+
+public class CarouselItemDataModel : INestedDataModel
+{
+    [PreviewTitle]
+    [Required]
+    [MaxLength(100)]
+    public string Title { get; set; }
+
+    [PreviewDescription]
+    [Required]
+    [MultiLineText]
+    [MaxLength(200)]
+    public string Summary { get; set; }
+
+    [PreviewImage]
+    [Image]
+    public int ImageId { get; set; }
+}
+
+public class CarouselDataModel : IPageBlockTypeDataModel, IPageBlockTypeDisplayModel
+{
+    [MaxLength(100)]
+    [Required]
+    public string Title { get; set; }
+
+    [Required]
+    [NestedDataModelCollection(IsOrderable = true, MinItems = 2, MaxItems = 6)]
+    public ICollection<CarouselItemDataModel> Items { get; set; }
+}
+```
+
+Note that you can optionally specify whether the nested collection is sortable, and specify a minimum and maximum number of items in the collection.
+
+You can also use the *preview* set of attributes to control which properties display as columns in the selection grid in the admin UI e.g. `PreviewTitle`, `PrviewDescription` or `PreviewImage`. If no preview attributes are found, it will look for a property named `Title` or fallback to displaying "Item 1", "Item 2" etc..
 
 ## Creating Your Own Attributes
 
