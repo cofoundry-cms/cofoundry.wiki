@@ -2,11 +2,13 @@
 
 The admin panel has a whole section devoted to managing images where users can add, update and delete images assets from a central place.
 
-## Supporting Image Resizing
+## Supporting Image Assets
 
-Although we have image resizing APIs in Cofoundry, this is only supported with the use of a plugin. Server side image processing is a tricky area and the plugin you choose might depend on your platform or the way you want to scale.
+Images assets are only supported by installing a plugin, this is because there isn't a good option for working with images in .NET without using a 3rd party library.
 
-Currently the only image resizing plugin available is [Cofoundry.Plugins.Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp), which you can add via [NuGet](https://www.nuget.org/packages/Cofoundry.Plugins.Imaging.ImageSharp/).
+Currently the only image plugin available is [Cofoundry.Plugins.Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp), which you can add via [NuGet](https://www.nuget.org/packages/Cofoundry.Plugins.Imaging.ImageSharp/).
+
+If you're interested in plugins for other imaging libraries or other 3rd party services do get in touch and let us know.
 
 ## Generating Image Urls
 

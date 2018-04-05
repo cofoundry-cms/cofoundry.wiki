@@ -2,7 +2,6 @@
 
 - .Net Standard 2.0 or later (e.g. .Net Core 2.0 or .Net Framework 4.6.1)
 - SqlServer (Express) 2012 or later, or Azure SqlServer
-- SqlServer 2008 R2 should work but is untested
 
 ## Main Nuget Packages
 
@@ -94,11 +93,6 @@ namespace MySite
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-
             // Register Cofoundry into the pipeline. As part of this process it also initializes 
             // the MVC middleware and runs additional startup tasks.
             app.UseCofoundry();
@@ -128,3 +122,9 @@ namespace MySite
 Congratulations, you've installed Cofoundry! For more information on the startup process see [Website Startup](Website-Startup).
 
 As a next step, you might want to start by creating some [pages](https://github.com/cofoundry-cms/cofoundry/wiki/Pages) or defining some [custom entities](https://github.com/cofoundry-cms/cofoundry/wiki/Custom-Entities).
+
+## Additional plugins
+
+Note that some features of Cofoundry require additional plugins to be installed in order to use them, this includes [Images](https://github.com/cofoundry-cms/cofoundry/wiki/Images), [Background Tasks](https://github.com/cofoundry-cms/cofoundry/wiki/Images) and [Mail](https://github.com/cofoundry-cms/cofoundry/wiki/Mail). 
+
+Check the documentation on each of these areas for more information.
