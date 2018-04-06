@@ -16,7 +16,7 @@
 - [PageVersionModuleDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionModuleDeletedMessage.cs)
 - [PageVersionModuleMovedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionModuleMovedMessage.cs)
 - [PageVersionModuleUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/Pages/Messages/PageVersionModuleUpdatedMessage.cs)
-- 
+
 #### Custom Entities
 
 - [ICustomEntityContentUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/ICustomEntityContentUpdatedMessage.cs)
@@ -34,3 +34,15 @@
 - [CustomEntityVersionModuleMovedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionModuleMovedMessage.cs)
 - [CustomEntityVersionModuleUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionModuleUpdatedMessage.cs)
 - [CustomEntityVersionUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/CustomEntities/Messages/CustomEntityVersionUpdatedMessage.cs)
+
+## Image Assets
+
+- [ImageAssetAddedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/ImageAssets/Messages/ImageAssetAddedMessage.cs)
+- [ImageAssetDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/ImageAssets/Messages/ImageAssetDeletedMessage.cs)
+- [ImageAssetUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/ImageAssets/Messages/ImageAssetUpdatedMessage.cs)
+
+## Document Assets
+
+- [DocumentAssetAddedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/DocumentAssets/Messages/DocumentAssetAddedMessage.cs)
+- [ImageAssetDeletedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/DocumentAssets/Messages/DocumentAssetDeletedMessage.cs)
+- [ImageAssetUpdatedMessage](https://github.com/cofoundry-cms/cofoundry/blob/master/src/Cofoundry.Domain/Domain/DocumentAssets/Messages/DocumentAssetUpdatedMessage.cs)
