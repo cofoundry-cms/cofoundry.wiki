@@ -52,8 +52,23 @@ A good example of this is creating a page block type data model for a carousel, 
 using System.ComponentModel.DataAnnotations;
 using Cofoundry.Domain;
 
+public class CarouselDataModel : IPageBlockTypeDataModel, IPageBlockTypeDisplayModel
+{
+    [MaxLength(100)]
+    [Required]
+    public string Title { get; set; }
+
+    [Required]
+    [NestedDataModelCollection(IsOrderable = true, MinItems = 2, MaxItems = 6)]
+    public ICollection<CarouselItemDataModel> Items { get; set; }
+}
+
 public class CarouselItemDataModel : INestedDataModel
 {
+    [PreviewImage]
+    [Image]
+    public int ImageId { get; set; }
+
     [PreviewTitle]
     [Required]
     [MaxLength(100)]
@@ -64,21 +79,6 @@ public class CarouselItemDataModel : INestedDataModel
     [MultiLineText]
     [MaxLength(200)]
     public string Summary { get; set; }
-
-    [PreviewImage]
-    [Image]
-    public int ImageId { get; set; }
-}
-
-public class CarouselDataModel : IPageBlockTypeDataModel, IPageBlockTypeDisplayModel
-{
-    [MaxLength(100)]
-    [Required]
-    public string Title { get; set; }
-
-    [Required]
-    [NestedDataModelCollection(IsOrderable = true, MinItems = 2, MaxItems = 6)]
-    public ICollection<CarouselItemDataModel> Items { get; set; }
 }
 ```
 
