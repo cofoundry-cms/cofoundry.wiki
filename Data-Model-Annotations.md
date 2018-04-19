@@ -86,6 +86,8 @@ Note that you can optionally specify whether the nested collection is sortable, 
 
 You can also use the *preview* set of attributes to control which properties display as columns in the selection grid in the admin UI e.g. `PreviewTitle`, `PrviewDescription` or `PreviewImage`. If no preview attributes are found, it will look for a property named `Title` or fallback to displaying "Item 1", "Item 2" etc..
 
+For more information we have a detailed [blog post on nested data models](https://www.cofoundry.org/blog/14/introducing-nested-data-models) with more examples.
+
 ## Creating Your Own Attributes
 
 You can create your own attributes, but to get UI integration you'll need to to be familiar with Angular.js. We're not quite ready to document the Angular UI process just yet, but if you're interested you can see some examples of UI components on [github](https://github.com/cofoundry-cms/cofoundry/tree/master/src/Cofoundry.Web.Admin/Admin/Modules/Shared/Js/UIComponents)
