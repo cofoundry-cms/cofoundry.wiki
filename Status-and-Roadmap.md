@@ -1,7 +1,11 @@
-Our latest release marks the completion of our .NET Core migration. You can read more about it on our [Cofoundry 0.2 release announcement](https://www.cofoundry.org/blog).
+Earlier this year we [completed a migration to .NET Core](https://www.cofoundry.org/blog) which involved a huge amount of work without adding too many new features.
 
-## What's next
+With the migration out of the way the next releases are all about adding and refining core features as we work towards a 1.0 release.
 
-With such a large amount of infrastructural development behind us, we're keen to get back to feature development. We're yet to plan out exactly what will go into next release but you can check our [GitHub milestones](https://github.com/cofoundry-cms/cofoundry/milestones) to get an idea of what might be included. 
+For up to date information on what's going into up-coming releases check out our [GitHub milestones](https://github.com/cofoundry-cms/cofoundry/milestones) 
 
-A little bit further down the line we're going to re-visit upgrading our admin panel framework. Currently this uses Angular 1.6 and has been developed with expensibility in mind, however it isn't as easy to develop with as we'd like and we're keen to improve the experience before we start documenting it and pushing it as a feature. We've already started experimenting with migrating to Angular 4 and it's likely that we'll continue down that road.
+## SemVer & 1.0
+
+As per [SemVer](https://semver.org/) our 0.x set of releases are considered early development and breaking changes can happen at any point, however our approach is that patch releases are non-breaking while minor releases can be breaking, but will be documented as such in release notes.
+
+Having been open sourced from an existing product, Cofoundry is already loaded with features, and is already used in production by our parent agency [Uber Digital](https://www.uberdigital.com). What 0.x releases do give us is the agility to make breaking changes and alter our public API as we receive feedback from the public, without constantly publishing major releases.

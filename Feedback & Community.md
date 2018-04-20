@@ -13,4 +13,6 @@ Here's a list of the best ways to give feedback and keep in touch
 
 We're not set up to receive code contributions yet, but it's really important to hear feedback that could help us shape the way Cofoundry develops, so do get in touch and let us know what you think. 
 
-If you run into bugs or have feature suggestions please [add an issue](https://github.com/cofoundry-cms/cofoundry/issues) or pitch in and add your thoughts on our [discussion items](https://github.com/cofoundry-cms/cofoundry/labels/Discussion) 
+If you run into bugs or have feature suggestions please [add an issue](https://github.com/cofoundry-cms/cofoundry/issues) or pitch in and add your thoughts on our [discussion items](https://github.com/cofoundry-cms/cofoundry/labels/Discussion).
+
+If you've had a go with Cofoundry and like what we're doing, you can also help us out by letting others know.
