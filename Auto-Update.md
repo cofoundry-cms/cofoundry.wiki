@@ -33,13 +33,7 @@ public class UpdatePackageFactory : BaseDbOnlyUpdatePackageFactory
     /// on. In this case we are dependent on the Cofoundry installation
     /// being run before this one
     /// </summary>
-    public override IEnumerable<string> DependentModules
-    {
-        get
-        {
-            yield return CofoundryModuleInfo.ModuleIdentifier;
-        }
-    }
+    public override ICollection<string> DependentModules { get; } = new string[] { CofoundryModuleInfo.ModuleIdentifier };
 }
 ```
 
@@ -63,6 +57,16 @@ Under default conventions your db scripts should be put into folders like so:
 **Functions, Views, Triggers and StoredProcedures** files should be named as the name of the object being created and *can* include the schema name e.g. 'dbo.Asset_GetAll.sql', 'log.Error_GetById'. For these object types the installation package will automatically drop the object if it exists before running the script. All these scripts will be re-run every time there is a version update. 
 
 **Finalize** files has no special conventions and will always be run once all version updates have been applied.
+
+#### Embedding Scripts
+
+Any scripts you add must be marked as embedded files. To do this you can either change the *Build action* in the Visual Studio property window to *Embedded resource* for each file, or you can add an include rule to your project file directly to include all sql files:
+
+```xml
+<ItemGroup>
+    <EmbeddedResource Include="Install\**\*.sql" />
+</ItemGroup>
+```
 
 #### Transactions & Failed Scripts
 
