@@ -84,7 +84,7 @@ public class CarouselItemDataModel : INestedDataModel
 
 Note that you can optionally specify whether the nested collection is sortable, and specify a minimum and maximum number of items in the collection.
 
-You can also use the *preview* set of attributes to control which properties display as columns in the selection grid in the admin UI e.g. `PreviewTitle`, `PrviewDescription` or `PreviewImage`. If no preview attributes are found, it will look for a property named `Title` or fallback to displaying "Item 1", "Item 2" etc..
+You can also use the *preview* set of attributes to control which properties display as columns in the selection grid in the admin UI e.g. `PreviewTitle`, `PreviewDescription` or `PreviewImage`. If no preview attributes are found, it will look for a property named `Title` or fallback to displaying "Item 1", "Item 2" etc..
 
 For more information we have a detailed [blog post on nested data models](https://www.cofoundry.org/blog/14/introducing-nested-data-models) with more examples.
 
