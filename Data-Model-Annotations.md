@@ -16,23 +16,26 @@ Cofoundry has a range of built in data annotations that either enhance existing 
 
 #### UI/Validation Attributes
 
-- **Image:** Use with an (optionally nullable) integer to indicate this is for the id of an ImageAsset. A non-null integer indicates this is a required field. Optional parameters allow the search filter to be restricted e.g. width/height etc
-- **ImageCollection:** Use this to decorate an integer array of ImageAssetIds and indicate that it should be a collection of image assets. The editor allows for sorting of linked assets and you can set filters for restricting image sizes.
-- **Document:** Use with an (optionally nullable) integer to indicate this is for the id of a DocumentAsset. A non-null integer indicates this is a required field. Optional parameters allow you to restricts the file extensions permitted to be selected.
-- **Html:** Use this to decorate a string field and provide a UI hint to the admin interface to display an html editor field. Toolbar options can be specified in the constructor and the CustomToolbar property can be used to show a completely custom toolbar.
-- **MultiLineText:** Use this to decorate a string field and provide a UI hint to the admin interface to display a text area field
-- **NestedDataModelCollection:** Use this to decorate a collection of INestedDataModel objects, allowing them to be edited in the admin UI. Optional parameters indicate whether the collection is sortable.
-- **PreviewTitle:** Indicates the property of a model that can be used as a title, name or short textual identifier. Typically this is used in a grid of items to identify the row.
-- **PreviewImage:** Indicates the property of a model that can be used as the main image when displaying the model. Typically this is used in a grid of items to show an image representation of the row.
-- **PreviewDescription:** Indicates the property of a model that can be used as a description field. Typically this is used in a grid of items to describe the item.
+- **CheckboxList:** Use this to decorate a collection property to indicate it should be rendered as a list of checkbox inputs in the admin UI. The collection type  should use the same type as the associated option values. The option source could be an `Enum` type, or a class that inherits from either `IListOptionSource` (a static set of options) or `IListOptionApiSource` (options generated from an api request).
+- **Color:** Use this to decorate a string field and provide a UI hint to the admin interface to display an html editor field. Toolbar options can be specified in the constructor and the CustomToolbar property can be used to show a completely custom toolbar.
 - **CustomEntity:** Use this to decorate an integer and indicate that it should be the id for a custom entity of a specific type.
 - **CustomEntityCollection:** Allows a user to pick multiple custom entities of a specific type, which can optionally have 'drag and drop' ordering. Designed to be applied to an `int[]` property.
 - **CustomEntityMultiTypeCollection:** Use this to decorate an integer array and indicate that it should be a collection of custom entity ids for a specific custom entity type. Optional parameters indicate whether the collection is sortable.
-- **Vimeo:** Allows the user to enter a vimeo video url or id and edit the title/description. Designed to be used with properties of type `VimeoVideo`
-- **Color:** Use this to decorate a string field and provide a UI hint to the admin interface to display an html editor field. Toolbar options can be specified in the constructor and the CustomToolbar property can be used to show a completely custom toolbar.
 - **Date:** Use this to decorate a DateTime field and provide a UI hint to the admin interface to display a date picker field
+- **Document:** Use with an (optionally nullable) integer to indicate this is for the id of a DocumentAsset. A non-null integer indicates this is a required field. Optional parameters allow you to restricts the file extensions permitted to be selected.
+- **DocumentCollection:** Use this to decorate an integer collection of DocumentAssetIds and indicate that it should be a collection of document assets. The editor allows for sorting of linked document assets and you can set filters for restricting file types.
+- **[Html:](Html-Data-Model-Annotation)** Use this to decorate a string field and provide a UI hint to the admin interface to display an html editor field. Toolbar options can be specified in the constructor and the CustomToolbar property can be used to show a completely custom toolbar.
+- **Image:** Use with an (optionally nullable) integer to indicate this is for the id of an ImageAsset. A non-null integer indicates this is a required field. Optional parameters allow the search filter to be restricted e.g. width/height etc
+- **ImageCollection:** Use this to decorate an integer array of ImageAssetIds and indicate that it should be a collection of image assets. The editor allows for sorting of linked assets and you can set filters for restricting image sizes.
+- **MultiLineText:** Use this to decorate a string field and provide a UI hint to the admin interface to display a text area field
+- **NestedDataModelCollection:** Use this to decorate a collection of INestedDataModel objects, allowing them to be edited in the admin UI. Optional parameters indicate whether the collection is sortable.
 - **Number:** Use this to decorate a numeric field and provide a UI hint to the admin interface to display an html5 number field. The step property can be used to specify the precision of the number e.g. 2 decimal places
 - **Placeholder:** Use this to provide a UI hint to the admin interface to add a placeholder attribute to an html input field.
+- **PreviewTitle:** Indicates the property of a model that can be used as a title, name or short textual identifier. Typically this is used in a grid of items to identify the row.
+- **PreviewImage:** Indicates the property of a model that can be used as the main image when displaying the model. Typically this is used in a grid of items to show an image representation of the row.
+- **PreviewDescription:** Indicates the property of a model that can be used as a description field. Typically this is used in a grid of items to describe the item.
+- **RadioListList:** Use this to decorate a collection property to indicate it should be rendered as a radio input list in the admin UI. The collection type should use the same type as the associated option values. The option source could be an `Enum` type, or a class that inherits from either `IListOptionSource` (a static set of options) or `IListOptionApiSource` (options generated from an api request).
+- **SelectListList:** Use this to decorate a collection property to indicate it should be rendered as a select list (drop down list) in the admin UI. The collection type  should use the same type as the associated option values. The option source could be an `Enum` type, or a class that inherits from either `IListOptionSource` (a static set of options) or `IListOptionApiSource` (options generated from an api request).
 
 #### Special Behaviour Attributes
 
