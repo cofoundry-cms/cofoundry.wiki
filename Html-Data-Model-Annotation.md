@@ -1,6 +1,6 @@
 ﻿The `[Html]` data annotation can be used to decorate a string property and provides a UI hint to the admin interface to display an html editor field. Cofoundry uses the [TinyMCE](https://www.tinymce.com/) editor to edit html content.
 
-```
+```csharp
 public class ExampleDataModel : ICustomEntityDataModel
 {
     [Html]
@@ -21,7 +21,7 @@ The `HtmlToolbarPreset` enum defines a few preset toolbars that can be used to c
 
 By default the `Headings` and `BasicFormatting` toolbars will be displayed. You can change the default by specifying them in the attribute constructor:
 
-```
+```csharp
 public class ExampleDataModel : ICustomEntityDataModel
 {
     [Html(HtmlToolbarPreset.BasicFormatting, HtmlToolbarPreset.Media, HtmlToolbarPreset.Source)]
@@ -33,7 +33,7 @@ public class ExampleDataModel : ICustomEntityDataModel
 
 You can use the `HtmlToolbarPreset.Custom` enum value to insert a custom toolbar, and use the `CustomToolbar` property to define the buttons. You can see a full list of buttons in the [TinyMCE toolbar documentation](https://www.tinymce.com/docs/advanced/editor-control-identifiers/#toolbarcontrols), and use the pipe separator to split toolbars.
 
-```
+```csharp
 public class ExampleDataModel : ICustomEntityDataModel
 {
     [Html(HtmlToolbarPreset.Custom, CustomToolbar = "undo redo | bold italic underline | link unlink")]
@@ -45,7 +45,7 @@ public class ExampleDataModel : ICustomEntityDataModel
 
 You can set the editor heigh using the `Rows` property, the same way you can with the `[MultiLineText]` attribute. The default is 20.
 
-```
+```csharp
 public class ExampleDataModel : ICustomEntityDataModel
 {
     [Html(Rows=10)]
