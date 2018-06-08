@@ -83,7 +83,7 @@ public class ExampleDataModel : ICustomEntityDataModel
 }
 ```
 
-#### ConfigSource
+#### ConfigFilePath
 
 You can also define a path to a json configuration file if you prefer to write your config in json.
 
