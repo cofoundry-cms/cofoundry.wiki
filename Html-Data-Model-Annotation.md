@@ -130,3 +130,26 @@ public class ExampleDataModel : ICustomEntityDataModel
 Cofoundry includes a sanitizer than you can use to clean up HTML when rendering content and prevent [XSS attacks](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)). 
 
 Take a look at the [sanitizer documentation](Html-Sanitizer) for more information.
+
+## Custom html editor attributes
+
+If you're using a specific configuration often, you may want to consider deriving a new data annotation from the base `HtmlAttribute`.
+
+```csharp
+[AttributeUsage(AttributeTargets.Property)]
+public class HtmlWithCustomEditorAttribute : HtmlAttribute
+{
+    public HtmlWithCustomEditorAttribute()
+        : base(HtmlToolbarPreset.BasicFormatting, HtmlToolbarPreset.Media, HtmlToolbarPreset.Source)
+    {
+        ConfigFilePath = "/content/html-editor-config.json";
+        Rows = 40;
+    }
+}
+
+public class ExampleDataModel : ICustomEntityDataModel
+{
+    [HtmlWithCustomEditor]
+    public string Content { get; set; }
+}
+```
