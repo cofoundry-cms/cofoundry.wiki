@@ -13,10 +13,10 @@ public class ExampleDataModel : ICustomEntityDataModel
 The `HtmlToolbarPreset` enum defines a few preset toolbars that can be used to control the set of toolbars that are rendered with the html editor:
 
 - **Headings:** A style selector for h1-h3 headings and normal text.
-- **BasicFormatting:** Buttons for bold, italic, underline, links
+- **BasicFormatting:** Buttons for bold, italic, underline, links  and clear formatting.
 - **AdvancedFormatting:** Buttons for alignment, blockquote & lists, strikethrough and superscript/subscript.
 - **Media:** Buttons to insert pictures, video
-- **Source:** Edit html source and clear formatting
+- **Source:** Edit html source button.
 - **Custom:** Indicates the position to insert a custom toolbar (see below)
 
 By default the `Headings` and `BasicFormatting` toolbars will be displayed. You can change the default by specifying them in the attribute constructor:
