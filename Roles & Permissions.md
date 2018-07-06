@@ -69,9 +69,9 @@ public class MarketingRoleInitializer : IRoleInitializer<MarketingRole>
 }
 ```
 
-The permissions are only added when a role is first created. This is done because after a role is created it can then be managed in the admin panel and otherwise any changes made would be undone when the role initializer was run again.
+The initializer runs when the role is first created, and will only run again when new permissions are added to the system, initializing only the new permissions for the role. 
 
-If you want to force roles to update from the code definition you can execute `RegisterDefinedRolesCommand` from you code and set the `UpdateExistingRoles` property to true.
+After a role has been initialized it can be managed in the admin panel.
 
 #### Customizing the Anonymous Role
 
@@ -211,7 +211,7 @@ public class DeleteCustomEntityCommandHandler
 }
 ```
 
-#### Simple Permission Handling with ILoggedInPermissionCheckHandler and ICMSUserPermissionCheckHandler
+#### Simple Permission Handling with ILoggedInPermissionCheckHandler and ICofoundryUserPermissionCheckHandler
 
 If your application only requires simple permission checking to make sure a user is logged in you can implement `ICofoundryUserPermissionCheckHandler` or `ILoggedInPermissionCheckHandler` which allows you to simply check that a user is logged in or is a Cofoundry user.
 
