@@ -1,6 +1,7 @@
 ﻿## Requirements
 
-- .Net Standard 2.0 or later (e.g. .Net Core 2.0 or .Net Framework 4.6.1)
+- .NET Standard 2.0 or later (e.g. .Net Core 2.0 or .Net Framework 4.6.1)
+- For web projects ASP.NET 2.1 is required
 - SqlServer (Express) 2012 or later, or Azure SqlServer
 
 ## Main Nuget Packages
@@ -65,6 +66,8 @@ The Nuget installation is intended to be unobtrusive to avoid causing conflicts 
 
 2. Amend your Startup.cs file to bootstrap Cofoundry:
 
+Note that exception handling and static file handling is initialized by Cofoundry so we can remove these parts from the startup file.
+
 ```csharp
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -85,6 +88,13 @@ namespace MySite
 
         public void ConfigureServices(IServiceCollection services)
         {
+            services.Configure<CookiePolicyOptions>(options =>
+            {
+                // This lambda determines whether user consent for non-essential cookies is needed for a given request.
+                options.CheckConsentNeeded = context => true;
+                options.MinimumSameSitePolicy = SameSiteMode.None;
+            });
+            
             // Register Cofoundry with the DI container. Must be run after AddMvc
             services
                 .AddMvc()
@@ -93,6 +103,13 @@ namespace MySite
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
+            if (!env.IsDevelopment())
+            {
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            
             // Register Cofoundry into the pipeline. As part of this process it also initializes 
             // the MVC middleware and runs additional startup tasks.
             app.UseCofoundry();
@@ -107,7 +124,7 @@ namespace MySite
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <TargetFramework>netcoreapp2.1</TargetFramework>
     <MvcRazorExcludeViewFilesFromPublish>false</MvcRazorExcludeViewFilesFromPublish>
     <MvcRazorExcludeRefAssembliesFromPublish>false</MvcRazorExcludeRefAssembliesFromPublish>
   </PropertyGroup>

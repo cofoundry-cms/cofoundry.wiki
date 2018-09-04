@@ -127,17 +127,25 @@ Currently you'll need to manually add permissions to any user roles (including t
 
 ### IOrderableCustomEntityDefinition
 
-Implement this interface to define a custom entity type that can have it's list ordering set. The definition will automatically get picked up and added to the system.
+Implement this interface to define a custom entity type that can have it's list ordering set.
 
 - **Ordering:** Indicates the type of ordering permitted on this custom entity type.
+
     - *Full:* Each custom entity will have an ordering set. This is only intended for smaller lists of entities and will not work for collections with more than 60 elements.
     - *Partial:* Partial ordering where an ordering is specified for a subset of entities and the rest take a natural ordering.
+
+### ISortedCustomEntityDefinition
+
+Implement this interface on your custom entity definition class to define a default sort type and sort direction. This apply to all queries where no sort type is specified and so is most useful for customizing the default ordering or items in the list view in the admin panel.
+
+- **DefaultSortType:** The sorting to apply by default when querying collections of custom entities of this type. A query can specify a sort type to override this value.
+- **DefaultSortDirection:** The default sort direction to use when ordering with the default sort type.
 
 ### ICustomizedTermCustomEntityDefinition
 
 Implement this interface to define custom terminology to use in the UI for a custom entity. Otherwise default terms will be used.
 
-- **CustomTerms:** A dictionary of any custom terminology to use when displaying the custom entity, e.g. Title, Url Slug. You can use the values in `CustomizableCustomEntityTermKeys` constants class for the keys.
+- **CustomTerms:** A dictionary of any custom terminology to use when displaying the custom entity, e.g. you could replace the terms for "Title" or "Url Slug". You can use the values in `CustomizableCustomEntityTermKeys` constants class for the keys.
 
 ## Accessing & Displaying Custom Entity Data
 

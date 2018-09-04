@@ -42,7 +42,7 @@
 - [Entity Framework & DbContext Tools](Entity-Framework-&-DbContext-Tools)
 - [Html Sanitizer](Html-Sanitizer)
 - [Static Files](Static-Files)
-
+- [Paged Queries](Paged-Queries)
 
 ## Admin Panel
 

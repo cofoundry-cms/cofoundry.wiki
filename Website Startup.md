@@ -32,6 +32,14 @@ namespace MySite
 
         public void Configure(IApplicationBuilder app)
         {
+            // You can register other middleware as normal
+            if (!env.IsDevelopment())
+            {
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+        
             // Register Cofoundry into the pipeline. As part of this process it also initializes 
             // the MVC middleware and runs additional startup tasks.
             app.UseCofoundry();
