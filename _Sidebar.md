@@ -24,6 +24,7 @@
 - [User Areas](User-Areas)
 - [Rewrite Rules](Rewrite-Rules)
 - [Custom View Model Types](Custom-View-Model-Types)
+- [Entity Versioning](Entity-Versioning)
 
 ## Framework
 
