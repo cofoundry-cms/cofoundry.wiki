@@ -28,6 +28,14 @@ public class RouteRegistration : IRouteRegistration
 
 You can have multiple registration classes (in advanced scenarios you may wish to modularize your application).
 
+#### Ordering route registration
+
+For most scenarios you won't need to worry about the ordering of your route registration classes, but in some advanced scenarios you may wish to take advantage of these additional interfaces which help you control the ordering that route registrations apply:
+
+- **`IOrderedRouteRegistration`:** Implement this interface to define a custom ordering value for your route registration. Although this value is an integer, the `RouteRegistrationOrdering` enum defines some predefined values which you can use.
+- **`IRunBeforeRouteRegistration`:** This interface is used to indicate that the registration should be run before one or more other registrations (indicated by type) are executed.
+- **`IRunAfterRouteRegistration`:** This interface is used to indicate that the registration should be run after one or more other registrations (indicated by type) are executed.
+
 ## Attribute Routing
 
-MVC attribute routing is supported so if you prefer to use attribute routing then just use that as you normal would.
+ASP.NET Core attribute routing is supported so if you prefer to use attribute routing then just use that as you normal would.

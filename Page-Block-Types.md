@@ -1,6 +1,6 @@
 ﻿A *Page Block Type* represents a type of content that can be inserted into a region of a *page template* such as *Image*, *Plain Text* or *Raw Html*. Cofoundry includes some common types built in, but you can easily create your own custom types to represent more bespoke concepts, this gives you fine grained control over the data and markup building blocks that end users can use to create content on your website.
 
-## Built-in Page Module Types
+## Built-in Page Block Types
 
 - **Document:** A simple link to download a document asset
 - **Image:** Displays a single image asset, optionally wrapped in a link
@@ -144,31 +144,29 @@ public class MyContentDisplayModelMapper : IPageBlockTypeDisplayModelMapper<MyCo
         _imageAssetRepository = imageAssetRepository;
     }
 
-    public async Task<IEnumerable<PageBlockTypeDisplayModelMapperOutput>> MapAsync(
-        IEnumerable<PageBlockTypeDisplayModelMapperInput<MyContentDataModel>> inputs,
-        PublishStatusQuery publishStatus
+    public async Task MapAsync(
+            PageBlockTypeDisplayModelMapperContext<MyContentDataModel> context,
+            PageBlockTypeDisplayModelMapperResult<MyContentDataModel> result
         )
     {
-        var allImageAssetIds = inputs.Select(i => i.DataModel.ThumbnailImageAssetId);
-        var images = await _imageAssetRepository.GetImageAssetRenderDetailsByIdRangeAsync(allImageAssetIds);
-        var mappedDisplayModels = new List<PageBlockTypeDisplayModelMapperOutput>();
+        var imageAssetIds = context.Items.SelectDistinctModelValuesWithoutEmpty(i => i.ThumbnailImageAssetId);
+        var imageAssets = await _imageAssetRepository.GetImageAssetRenderDetailsByIdRangeAsync(imageAssetIds, context.ExecutionContext);
 
-        foreach (var input in inputs)
+        foreach (var item in context.Items)
         {
-            var output = new MyContentDisplayModel(); ;
-            output.Title = input.DataModel.Title;
-            output.Description = new HtmlString(input.DataModel.Description);
-            output.ThumbnailImageAsset = images.GetOrDefault(input.DataModel.ThumbnailImageAssetId);
+            var displayModel = new MyContentDisplayModel(); ;
+            displayModel.Title = item.DataModel.Title;
+            displayModel.Description = new HtmlString(item.DataModel.Description);
+            displayModel.ThumbnailImageAsset = imageAssets.GetOrDefault(item.DataModel.ThumbnailImageAssetId);
 
-            mappedDisplayModels.Add(input.CreateOutput(output));
+            result.Add(item, displayModel);
         }
-
-        return mappedDisplayModels;
     }
 }
 ```
 
 **MyContent.cshtml**
+
 ```
 @using Cofoundry.Domain
 @using Cofoundry.Web
@@ -177,7 +175,7 @@ public class MyContentDisplayModelMapper : IPageBlockTypeDisplayModelMapper<MyCo
 @inject ICofoundryBlockTypeHelper<MyContentDisplayModel> Cofoundry
 
 @{
-    Cofoundry.Module.UseDescription("This is the description that shows up in the page module type selection UI");
+    Cofoundry.BlockType.UseDescription("This is the description that shows up in the page block type selection UI");
     Layout = null;
 }
 
