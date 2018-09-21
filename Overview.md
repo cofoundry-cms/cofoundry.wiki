@@ -18,7 +18,7 @@ Content editors benefit from inline page editing which makes it really easy to s
 
 Cofoundry includes many tools, helpers and abstractions to solve problems that are common to many applications such as sending [mail](Mail), running [background tasks](Background-Tasks), [applying updates automatically](Auto-Update) and managing files. 
 
-Also included are tools and helpers that represent our approach to structuring code such as our [CQS](CQS) framework, modular registrations and WebApi helpers. We realize however that development style and architecture can be a personal choice and so we aim to keep their use optional.
+Also included are tools and helpers that represent our approach to structuring code such as our [CQS](CQS) framework, modular registrations and WebApi helpers. We realize however that development style and architecture can be a personal choice and so we keep their use optional.
 
 The aim is for Cofoundry to augment your existing development skills, without getting in the way of building an application with the tools and methodologies you know.
 

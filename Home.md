@@ -3,6 +3,7 @@
 - [Overview](Overview)
 - [Sample Projects](Sample-Projects)
 - [Installing](Installing)
+- [NuGet Packages](NuGet-Packages)
 - [Publishing & Deployment](Publishing-&-Deployment)
 - [Status and Roadmap](Status-and-Roadmap)
 - [Feedback & Community](Feedback-&-Community)
@@ -54,12 +55,14 @@
 
 - [Creating a Plugin](Creating-a-Plugin)
 - [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
+- [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
 - [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
 - [Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp)
 - [Mail.MailKit](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.MailKit)
 - [Mail.SendGrid](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.SendGrid)
 - [SiteMap](https://github.com/cofoundry-cms/Cofoundry.Plugins.SiteMap)
-- [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
+- [Vimeo](https://github.com/cofoundry-cms/Cofoundry.Plugins.Vimeo)
+- [YouTube](https://github.com/cofoundry-cms/Cofoundry.Plugins.YouTube)
 
 ## References
 
