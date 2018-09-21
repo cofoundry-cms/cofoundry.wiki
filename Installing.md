@@ -4,41 +4,37 @@
 - For web projects ASP.NET 2.1 is required
 - SqlServer (Express) 2012 or later, or Azure SqlServer
 
-## Main Nuget Packages
+## Creating a new project using the .NET CLI
 
-For a typical website you'll want to install the [Cofoundry.Admin](https://www.nuget.org/packages/Cofoundry.Web.Admin) Nuget package which will install all of the main packages. Here's a summary of what each package contains.
+The simplest way to get started with Cofoundry is to create a web project using the `dotnet new` command line tool. This will create a basic website outline with some default plugins, startup code and example page templates, block types, custom entities and error pages.
 
-#### Cofoundry.Core
+![the cofoundry-web project template structure](images/cofoundry-web-project-structure.png)
 
-- Contains all the core framework interfaces and default implementations
-- Not usually directly installed unless you're creating a plugin
+#### Installation steps
 
-#### Cofoundry.Domain
+1. Install the Cofoundry template package:
 
-- Contains the data and domain models and logic.
-- Contains the database installation scripts
-- Dependent on Cofoundry.Core
-- Not usually installed directly unless you're creating a plugin or non-web project
+> dotnet new -i "Cofoundry.Templates::*"
 
-#### Cofoundry.Web
+2. Create a new project using the *cofoundry-web* template:
 
-- Contains website specific functionality, the routes for CMS content and various other helpers and website specific framework hooks
-- Dependent on Cofoundry.Domain
-- Only installed directly if you don't need the admin panel in your site.
+> dotnet new cofoundry-web -n ExampleApp
 
-#### Cofoundry.Admin
+3. Create a new SQL Server database and amend the `Cofoundry:Database:ConnectionString` setting in your `appsettings.json` file to point to your new database.
 
-- Contains the admin panel
-- Dependent on Cofoundry.Web
-- This is the package you install to get the full Cofoundry web and content editing stack.
+4. Start the application and you will be greeted with the setup screen, use this to register an administrator account.
 
-## Creating a new Cofoundry Web Application
+![Cofoundry site setup](images/site-setup.png)
 
-#### Creating the site
+Congratulations, you've installed Cofoundry! Skip to the [Next Steps](#Next-steps) section below for more information on what to do next. 
+
+## Creating a new project manually
+
+### Creating the site
 
 This is just an example of how you'd typically create a new site, but you can quite easily add Cofoundry to an existing site. Cofoundry database objects are namespaced under their own schema so there shouldn't be any issue with installing to an existing database.
 
-1. Open Visual Studio 2017 and create a new *ASP.NET Core Web Application* project using ASP.Net Core 2.0.
+1. Open Visual Studio 2017 and create a new *ASP.NET Core Web Application* project using ASP.Net Core 2.1.
 
 2. Choose the *Empty* project template.
 
@@ -46,7 +42,7 @@ This is just an example of how you'd typically create a new site, but you can qu
 
 4. Install the [Cofoundry.Web.Admin](https://www.nuget.org/packages/Cofoundry.Web.Admin/) Nuget package
 
-#### Configuring the site
+### Configuring the site
 
 The Nuget installation is intended to be unobtrusive to avoid causing conflicts with your existing configuration and settings, however, there are a few manual changes you'll need to make to your application to get up and running. 
 
@@ -136,12 +132,10 @@ namespace MySite
 
 4. Start the application and you will be greeted with the setup screen, use this to register an administrator account.
  
-Congratulations, you've installed Cofoundry! For more information on the startup process see [Website Startup](Website-Startup).
+Congratulations, you've installed Cofoundry! 
 
-As a next step, you might want to start by creating some [pages](https://github.com/cofoundry-cms/cofoundry/wiki/Pages) or defining some [custom entities](https://github.com/cofoundry-cms/cofoundry/wiki/Custom-Entities).
+## Next steps
 
-## Additional plugins
+Now that you've got Cofoundry up and running, you might want to start by creating some [pages](https://github.com/cofoundry-cms/cofoundry/wiki/Pages) or defining some [custom entities](https://github.com/cofoundry-cms/cofoundry/wiki/Custom-Entities).
 
-Note that some features of Cofoundry require additional plugins to be installed in order to use them, this includes [Images](https://github.com/cofoundry-cms/cofoundry/wiki/Images), [Background Tasks](https://github.com/cofoundry-cms/cofoundry/wiki/Images) and [Mail](https://github.com/cofoundry-cms/cofoundry/wiki/Mail). 
-
-Check the documentation on each of these areas for more information.
+If you're interested in mixing in standard ASP.NET controllers and views then you can do that to, but you might want to read up on [Cofoundry routing](https://github.com/cofoundry-cms/cofoundry/wiki/Routing).  

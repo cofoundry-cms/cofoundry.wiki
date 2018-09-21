@@ -46,6 +46,16 @@ The application is also separated into two projects demonstrating an example of 
 
 These samples focus on specific areas of functionality in Cofoundry.
 
+### [Cofoundry.Samples.Menus](https://github.com/cofoundry-cms/Cofoundry.Samples.Menus)
+
+A bare website showing various examples of creating content editable menus:
+
+- Simple Menu
+- Nested Menu
+- Multi-level Menu
+
+[View on GitHub](https://github.com/cofoundry-cms/Cofoundry.Samples.Menus)
+
 ### [Cofoundry.Samples.PageBlockTypes](https://github.com/cofoundry-cms/Cofoundry.Samples.PageBlockTypes)
 
 A bare website showing various examples of how to implement page block types including
