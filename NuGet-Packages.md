@@ -30,7 +30,17 @@ For a typical website you'll want to install the [Cofoundry.Admin](https://www.n
 
 ## Additional plugin packages
 
-Some features of Cofoundry require additional plugins to be installed in order to use them, this includes [Images](https://github.com/cofoundry-cms/cofoundry/wiki/Images), [Background Tasks](https://github.com/cofoundry-cms/cofoundry/wiki/Images) and [Mail](https://github.com/cofoundry-cms/cofoundry/wiki/Mail).
+Some features of Cofoundry require additional plugins to be installed in order to use them, this includes [Images](https://github.com/cofoundry-cms/cofoundry/wiki/Images), [Background Tasks](https://github.com/cofoundry-cms/cofoundry/wiki/Images) and [Mail](https://github.com/cofoundry-cms/cofoundry/wiki/Mail). Other plugins are available that add additional features to Cofoundry:
+
+- [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
+- [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
+- [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
+- [Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp)
+- [Mail.MailKit](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.MailKit)
+- [Mail.SendGrid](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.SendGrid)
+- [SiteMap](https://github.com/cofoundry-cms/Cofoundry.Plugins.SiteMap)
+- [Vimeo](https://github.com/cofoundry-cms/Cofoundry.Plugins.Vimeo)
+- [YouTube](https://github.com/cofoundry-cms/Cofoundry.Plugins.YouTube)
 
 These plugins are delivered as NuGet packages and are typically self-bootstrapping, making them easy to install and light-up new features.
 

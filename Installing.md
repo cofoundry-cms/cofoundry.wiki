@@ -26,13 +26,13 @@ The simplest way to get started with Cofoundry is to create a web project using 
 
 ![Cofoundry site setup](images/site-setup.png)
 
-Congratulations, you've installed Cofoundry! Skip to the [Next Steps](#Next-steps) section below for more information on what to do next. 
+Congratulations, you've installed Cofoundry! Skip to the [Next Steps](#next-steps) section below for more information on what to do next. 
 
 ## Creating a new project manually
 
-### Creating the site
-
 This is just an example of how you'd typically create a new site, but you can quite easily add Cofoundry to an existing site. Cofoundry database objects are namespaced under their own schema so there shouldn't be any issue with installing to an existing database.
+
+### Creating the site
 
 1. Open Visual Studio 2017 and create a new *ASP.NET Core Web Application* project using ASP.Net Core 2.1.
 
