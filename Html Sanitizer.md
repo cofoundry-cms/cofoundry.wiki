@@ -31,7 +31,7 @@ ruleSet.PermittedTags = Ganss.XSS.HtmlSanitizer.DefaultAllowedTags;
 ruleSet.PermittedUriAttributes = Ganss.XSS.HtmlSanitizer.DefaultUriAttributes;
 
 // modify rules
-ruleSet.PermittedCssProperties.Add("class");
+ruleSet.PermittedAttributes.Add("class");
 
 ```
 
@@ -70,7 +70,7 @@ public class ExampleHtmlSanitizationRuleSetFactory : IDefaultHtmlSanitizationRul
         ruleSet.PermittedSchemes = Ganss.XSS.HtmlSanitizer.DefaultAllowedSchemes;
         ruleSet.PermittedTags = Ganss.XSS.HtmlSanitizer.DefaultAllowedTags;
         ruleSet.PermittedUriAttributes = Ganss.XSS.HtmlSanitizer.DefaultUriAttributes;
-        ruleSet.PermittedCssProperties.Add("class");
+        ruleSet.PermittedAttributes.Add("class");
 
         return ruleSet;
     }
