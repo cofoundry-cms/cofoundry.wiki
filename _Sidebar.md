@@ -53,16 +53,9 @@
 
 ## Plugins
 
+- [Installing Plugins](Installing-Plugins)
+- [Available Plugins](Available-Plugins)
 - [Creating a Plugin](Creating-a-Plugin)
-- [Azure](https://github.com/cofoundry-cms/Cofoundry.Plugins.Azure)
-- [BackgroundTasks.Hangfire](https://github.com/cofoundry-cms/Cofoundry.Plugins.BackgroundTasks.Hangfire)
-- [ErrorLogging](https://github.com/cofoundry-cms/Cofoundry.Plugins.ErrorLogging)
-- [Imaging.ImageSharp](https://github.com/cofoundry-cms/Cofoundry.Plugins.Imaging.ImageSharp)
-- [Mail.MailKit](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.MailKit)
-- [Mail.SendGrid](https://github.com/cofoundry-cms/Cofoundry.Plugins.Mail.SendGrid)
-- [SiteMap](https://github.com/cofoundry-cms/Cofoundry.Plugins.SiteMap)
-- [Vimeo](https://github.com/cofoundry-cms/Cofoundry.Plugins.Vimeo)
-- [YouTube](https://github.com/cofoundry-cms/Cofoundry.Plugins.YouTube)
 
 ## References
 
