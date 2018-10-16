@@ -26,6 +26,7 @@
 - [Rewrite Rules](Rewrite-Rules)
 - [Custom View Model Types](Custom-View-Model-Types)
 - [Entity Versioning](Entity-Versioning)
+- [Disabling Features](Disabling-Features)
 
 ## Framework
 
