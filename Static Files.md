@@ -76,3 +76,18 @@ public class ExampleEmbeddedResourcetRouteRegistration : IEmbeddedResourceRouteR
 ```
 
 Note that url for the files will mirror their location in the embedded assembly.
+
+## Adding MIME type mappings to FileExtensionContentTypeProvider
+
+In Cofoundry you can add additional MIME mappings to the ASP.NET Core  `FileExtensionContentTypeProvider` by creating a class that implements `IMimeTypeRegistration`:
+
+```csharp
+public class MyAdditionalMimeTypeRegistration : IMimeTypeRegistration
+{
+    public void Register(IMimeTypeRegistrationContext context)
+    {
+        context.AddOrUpdate(".epub", "application/epub+zip");
+        context.AddOrUpdate(".csv", "text/csv");
+    }
+}
+```
