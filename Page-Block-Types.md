@@ -184,9 +184,15 @@ public class MyContentDisplayModelMapper : IPageBlockTypeDisplayModelMapper<MyCo
 @Cofoundry.Sanitizer.Sanitize(Model.Description)
 ```
 
-## List Content
+## Enhancing your display model
+
+### List context
 
 Implement `IListablePageBlockTypeDisplayModel` on your display model if your module will appear in a list. This provides you with more information about where the module is positioned in the list.
+
+### Page context
+
+Implement `IPageBlockWithParentPageData` on your display model to get access to the parent page model from within your block. The `ParentPage` property will be set prior to rendering.
 
 ## What's Happening Under The Hood
 
